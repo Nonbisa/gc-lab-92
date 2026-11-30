@@ -5,12 +5,6 @@ import ToolCard from '../../components/ToolCard.astro';
 import { tools } from '../../data/tools';
 import { sitePath } from '../../lib/paths';
 
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Changelog', path: 'changelog/' },
-];
-
 const shortcuts = [
   { label: 'HOME', image: 'assets/icons/computer.svg', path: '' },
   { label: '방명록', image: 'assets/icons/guestbook.svg', path: 'guestbook/' },
@@ -26,7 +20,6 @@ const shortcuts = [
   windowIcon="assets/icons/folder.svg"
   taskTitle="MY_TOOLS.EXE"
   taskIcon="assets/icons/folder.svg"
-  nav={nav}
   shortcuts={shortcuts}
 >
   <Hero

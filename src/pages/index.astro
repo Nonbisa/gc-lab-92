@@ -1,52 +1,42 @@
 ---
 import DesktopPage from '../layouts/DesktopPage.astro';
-import Hero from '../components/Hero.astro';
-import ToolCard from '../components/ToolCard.astro';
 import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
 
-const nav = [
-  { label: 'Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Notes', path: 'notes/' },
-  { label: 'About', path: 'about/' },
-  { label: 'Guestbook', path: 'guestbook/' },
-];
-
-const shortcuts = [
-  { label: 'MY_TOOLS', image: 'assets/icons/folder.svg', path: 'tools/' },
-  { label: '새올', image: 'assets/images/saeol.ico', message: '새올행정시스템 바로가기입니다.' },
-  { label: 'ABOUT_ME', image: 'assets/icons/computer.svg', path: 'about/' },
-  { label: 'NOTES', image: 'assets/icons/notebook.svg', path: 'notes/' },
-  { label: '방명록', image: 'assets/icons/guestbook.svg', path: 'guestbook/' },
-  { label: 'TRASH', image: 'assets/icons/trash.svg', message: '삭제된 아이디어도 언젠가 부활할 수 있습니다.' },
-];
+const featuredPaths = ['tools/travel/', 'tools/leave/', 'tools/bokmoo/'];
+const featured = tools.filter((tool) => tool.href && featuredPaths.includes(tool.href));
 ---
 
-<DesktopPage
-  pageTitle="임시 사이트"
-  description="반복되는 업무를 조금 편하게 만드는 작업실"
-  windowTitle="임시_사이트.EXE"
-  taskTitle="임시_사이트.EXE"
-  nav={nav}
-  shortcuts={shortcuts}
-  closeMessage="작업은 종료되지 않습니다."
-  startMessage="원하는 폴더를 열어보세요."
->
-  <Hero
-    eyebrow="NONBISA.COM · PERSONAL LAB"
-    title="임시 사이트"
-    lines={['반복되는 업무를 조금 편하게 만드는', '엑셀기반 도구와 개인 기록장']}
-    mascot={sitePath('assets/images/geumcheon-hankki-logo.png')}
-  />
-  <div class="section-head"><h2>▣ INSTALLED TOOLS</h2><p><span class="blink">●</span> SYSTEM ONLINE</p></div>
-  <section class="tool-grid">
-    {tools.map((tool) => <ToolCard tool={tool} href={tool.href ? sitePath(tool.href) : undefined} />)}
+<DesktopPage pageTitle="개인 작업실 | NONBISA" description="업무 도구와 작업 노트를 모은 개인 작업실" windowTitle="NONBISA.EXE" taskTitle="개인 작업실" shortcuts={[]}>
+  <header class="intro">
+    <div><p>NONBISA.COM</p><h1>개인 작업실</h1><span>반복되는 업무를 줄이는 도구를 만들고, 그 과정을 기록합니다.</span></div>
+    <img src={sitePath('assets/images/geumcheon-hankki-logo.png')} alt="" width="92" height="92" />
+  </header>
+  <section aria-labelledby="tools-title">
+    <div class="heading"><h2 id="tools-title">업무 도구 바로가기</h2><a href={sitePath('tools/')}>전체 도구 보기</a></div>
+    <div class="launchers">
+      {featured.map((tool) => <a href={sitePath(tool.href)}><span aria-hidden="true">{tool.icon}</span><strong>{tool.title}</strong><small>{tool.description}</small></a>)}
+    </div>
   </section>
-  <nav class="pager" id="pager" aria-label="도구 목록 페이지" hidden>
-    <button id="prevPage" type="button" aria-label="이전 도구 4개">&lt;</button>
-    <strong class="page-label" id="pageLabel">1 / 1</strong>
-    <button id="nextPage" type="button" aria-label="다음 도구 4개">&gt;</button>
-  </nav>
-  <div class="terminal"><b>C:\임시_사이트&gt;</b> 새로운 생각을 실행 가능한 무언가로 만드는 중... <span class="cursor"></span></div>
+  <section class="journal" aria-labelledby="journal-title">
+    <h2 id="journal-title">작업실 소식</h2>
+    <div><a href={sitePath('notes/')}>작업 노트 읽기</a><a href={sitePath('changelog/')}>도구 변경 기록</a><a href={sitePath('guestbook/')}>방명록에 글 남기기</a></div>
+  </section>
 </DesktopPage>
+
+<style>
+  .intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1.25rem, 4vw, 3rem); background: #174a42; color: white; }
+  .intro p { margin: 0; letter-spacing: .12em; font-size: .875rem; }
+  .intro h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3.5rem); }
+  .intro img { object-fit: contain; width: clamp(3rem, 14vw, 6rem); height: auto; }
+  .heading, .journal div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; }
+  .heading { justify-content: space-between; margin: 1.5rem 0 .75rem; }
+  h2 { font-size: 1.25rem; margin: 0; }
+  .launchers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
+  .launchers a { display: grid; align-content: start; gap: .5rem; padding: 1.2rem; background: #f8f7f1; border: 2px outset #c7c4b8; color: #173630; text-decoration: none; }
+  .launchers a:hover strong, .launchers a:focus-visible strong { text-decoration: underline; }
+  .launchers span { font-size: 1.5rem; }
+  .launchers small { font-size: .9375rem; line-height: 1.5; }
+  .journal { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid #817e74; }
+  .journal div { margin-top: .75rem; }
+</style>

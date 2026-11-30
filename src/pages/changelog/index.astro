@@ -3,12 +3,6 @@ import DesktopPage from '../../layouts/DesktopPage.astro';
 import Hero from '../../components/Hero.astro';
 import { changelog } from '../../data/changelog';
 
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Notes', path: 'notes/' },
-];
-
 const formatDate = (date: string) => date.replaceAll('-', '.');
 ---
 
@@ -19,7 +13,6 @@ const formatDate = (date: string) => date.replaceAll('-', '.');
   windowIcon="assets/icons/changelog.svg"
   taskTitle="CHANGELOG.TXT"
   taskIcon="assets/icons/changelog.svg"
-  nav={nav}
 >
   <Hero
     eyebrow="★ VERSION HISTORY ★"

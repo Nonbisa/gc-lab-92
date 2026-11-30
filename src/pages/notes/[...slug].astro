@@ -12,13 +12,6 @@ interface Props { note: CollectionEntry<'notes'>; }
 
 const { note } = Astro.props;
 const { Content } = await render(note);
-const nav = [
-  { label: '← Notes', path: 'notes/' },
-  { label: 'Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Guestbook', path: 'guestbook/' },
-];
-
 const published = new Intl.DateTimeFormat('ko-KR', {
   year: 'numeric', month: 'long', day: 'numeric', timeZone: 'Asia/Seoul',
 }).format(note.data.publishedAt);
@@ -31,7 +24,6 @@ const published = new Intl.DateTimeFormat('ko-KR', {
   windowIcon="assets/icons/notebook.svg"
   taskTitle={note.data.title}
   taskIcon="assets/icons/notebook.svg"
-  nav={nav}
 >
   <Hero
     eyebrow={`★ ${published} ★`}
