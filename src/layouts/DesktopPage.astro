@@ -2,9 +2,35 @@
 import { sitePath } from '../lib/paths';
 import '../styles/astro.css';
 
-interface NavItem {
-  label: string;
-  path: string;
+const nav = [
+  {
+    "label": "홈",
+    "path": ""
+  },
+  {
+    "label": "도구 모음",
+    "path": "tools/"
+  },
+  {
+    "label": "작업 노트",
+    "path": "notes/"
+  },
+  {
+    "label": "방명록",
+    "path": "guestbook/"
+  },
+  {
+    "label": "소개",
+    "path": "about/"
+  }
+];
+
+const currentPath = Astro.url.pathname.replace(/\/+$/, '');
+function menuState(path: string) {
+  const target = sitePath(path).replace(/\/+$/, '');
+  if (currentPath === target) return 'page';
+  if (path && currentPath.startsWith(target + '/')) return 'location';
+  return undefined;
 }
 
 interface Shortcut {
@@ -30,7 +56,6 @@ interface Props {
   windowIcon?: string;
   taskTitle: string;
   taskIcon?: string;
-  nav?: NavItem[];
   shortcuts?: Shortcut[];
   closeMessage?: string;
   startMessage?: string;
@@ -43,7 +68,6 @@ const {
   windowIcon = 'assets/icons/computer.svg',
   taskTitle,
   taskIcon = 'assets/icons/computer.svg',
-  nav = [],
   shortcuts = defaultShortcuts,
   closeMessage,
   startMessage,
@@ -122,11 +146,13 @@ const isPrimarySite = Astro.site?.hostname === 'www.nonbisa.com';
           </div>
         </div>
         <nav class="menubar" aria-label="주 메뉴">
-          {nav.map((item) => <a href={sitePath(item.path)}>{item.label}</a>)}
+          {nav.map((item) => <a href={sitePath(item.path)} aria-current={menuState(item.path)}>{item.label}</a>)}
         </nav>
         <div class="window-body">
           <slot />
           <footer class="site-policy-links" aria-label="사이트 정책 및 문의">
+            <a href={sitePath('changelog/')}>변경 기록</a>
+            <span aria-hidden="true">·</span>
             <a href={sitePath('privacy/')}>개인정보처리방침</a>
             <span aria-hidden="true">·</span>
             <a href={sitePath('contact/')}>문의</a>
@@ -149,3 +175,9 @@ const isPrimarySite = Astro.site?.hostname === 'www.nonbisa.com';
     <script is:inline src={siteScript}></script>
   </body>
 </html>
+
+<style>
+  .menubar { flex-wrap: wrap; gap: .25rem 1rem; font-size: 1rem; }
+  .menubar a { padding: .3rem 0; }
+  .menubar a[aria-current] { font-weight: bold; text-decoration: underline; text-underline-offset: .25em; }
+</style>
