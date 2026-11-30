@@ -15,11 +15,10 @@ npm run dev
 
 - `/` — Astro 개인 홈페이지
 - `/about/` — Astro 소개
-- `/notes/` — Markdown 콘텐츠 컬렉션
 - `/guestbook/` — 방명록
 - `/changelog/` — 변경 기록
 - `/tools/` — Astro 도구 목록 및 독립 정적 도구
-- `/src/` — Astro 페이지, 컴포넌트, 레이아웃, 콘텐츠
+- `/src/` — Astro 페이지, 컴포넌트, 레이아웃
 - `/public/assets/` — 공통 스타일, 스크립트, 이미지
 - `/public/tools/` — 독립 HTML·JavaScript 도구
 - `/public/guestbook/` — 독립 HTML·JavaScript 방명록
