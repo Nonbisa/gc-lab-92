@@ -3,6 +3,7 @@ import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
 import { guides } from '../data/guides';
 import { changelog } from '../data/changelog';
+import { references } from '../data/references';
 
 interface Props { scope?: 'all' | 'tools' | 'guides'; }
 const { scope = 'all' } = Astro.props;
@@ -27,6 +28,9 @@ const toolItems = scope === 'guides' ? [] : tools.flatMap(tool => {
     icon: tool.icon,
     category,
     kind: '도구',
+    source: '',
+    url: sitePath(tool.href),
+    keywords: keywords[tool.title] ?? '',
     search: [tool.title, tool.description, category, '도구', keywords[tool.title]].join(' '),
   }];
 });
@@ -36,9 +40,19 @@ const guideItems = scope === 'tools' ? [] : guides.map(guide => ({
   path: 'guides/' + guide.slug + '/',
   category: guide.category,
   kind: guide.kind,
-  search: [guide.title, guide.description, guide.kind, guide.category, ...guide.tags, ...guide.sources.map(source => source.label)].join(' '),
+  source: '',
+  url: sitePath('guides/' + guide.slug + '/'),
+  keywords: guide.tags.join(' '),
+  search: [guide.title, guide.description, guide.kind, guide.category, ...guide.tags, ...guide.checks, ...guide.sources.map(source => source.label)].join(' '),
 }));
-const entries = [...toolItems, ...guideItems];
+const referenceItems = scope === 'tools' ? [] : references.map(reference => ({
+  ...reference,
+  source: reference.document + ' · ' + reference.publisher,
+  keywords: reference.tags,
+  search: [reference.title, reference.document, reference.description, reference.tags, reference.category, reference.kind].join(' '),
+}));
+const entries = [...toolItems, ...guideItems, ...referenceItems];
+const kinds = ['전체', ...new Set(entries.map(entry => entry.kind))];
 const categoriesInScope = new Set(entries.map(entry => entry.category));
 const filters = ['전체', '계약·회계', '인사·복무', '문서·정보공개', '공통 도구']
   .filter(category => category === '전체' || categoriesInScope.has(category));
@@ -47,17 +61,17 @@ const filters = ['전체', '계약·회계', '인사·복무', '문서·정보�
   {isHome ? (
     <>
       <div class="keyword-chips home-keywords"><span>빠른 검색</span>
-        {['출장비', '연가', '지출결의', '정보공개', '서식'].map(keyword => <button type="button" data-keyword={keyword}>{keyword}</button>)}
+        {['출장비', '연가', '지출결의', '수의계약', '부분공개', '청구서'].map(keyword => <button type="button" data-keyword={keyword}>{keyword}</button>)}
       </div>
       <div class="wiki-home-feed" data-home-feed>
         <header class="portal-intro">
           <div>
             <h1>금천위키 업무마당</h1>
-            <p>업무 가이드와 공식 서식을 찾아보고, 계산·점검 도구를 바로 실행하세요.</p>
+            <p>업무 용어로 법령 조문·공식 서식·실무 가이드와 도구를 함께 찾으세요.</p>
             <a class="portal-feedback" href={sitePath('guestbook/')}>업무 의견 남기기</a>
           </div>
           <dl class="portal-totals">
-            <div><dt>업무자료</dt><dd>{guideItems.length}</dd></div>
+            <div><dt>업무자료</dt><dd>{guideItems.length + referenceItems.length}</dd></div>
             <div><dt>업무도구</dt><dd>{toolItems.length}</dd></div>
           </dl>
         </header>
@@ -105,14 +119,22 @@ const filters = ['전체', '계약·회계', '인사·복무', '문서·정보�
         <button type="button" data-category={category} class:list={['filter', { selected: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'}>{category}</button>
       ))}
     </div>
+    {kinds.length > 2 && <label class="catalog-kind-picker">자료 유형
+      <select data-kind><option value="전체">전체</option>{kinds.slice(1).map(kind => <option>{kind}</option>)}</select>
+    </label>}
     {isHome && <button class="filter home-catalog-reset" type="button" data-reset>업무마당</button>}
     <p class="catalog-count" data-result-count aria-live="polite">전체 {entries.length}개</p>
   </div>
   <ul class="catalog-list" role="list">
     {entries.map(entry => (
-      <li class="catalog-entry" data-entry data-category={entry.category} data-search={entry.search}>
-        <a href={sitePath(entry.path)}>
-          <div class="catalog-copy"><strong>{entry.title}</strong><p>{entry.description}</p></div>
+      <li class="catalog-entry" data-entry data-category={entry.category} data-kind-name={entry.kind}
+        data-title={entry.title} data-keywords={entry.keywords} data-search={entry.search}>
+        <a href={entry.url}>
+          <div class="catalog-copy">
+            <strong>{entry.title}</strong>
+            {entry.source && <div class="catalog-source">{entry.source}</div>}
+            <p>{entry.description}</p>
+          </div>
           <div class="catalog-meta">
             <span class:list={['catalog-kind', { 'catalog-kind-tool': entry.kind === '도구' }]}>{entry.kind}</span>
             <span>{entry.category}</span>
@@ -139,13 +161,29 @@ if (directory) {
  const filters = [...directory.querySelectorAll<HTMLButtonElement>('.filter')];
  const entries = [...directory.querySelectorAll<HTMLElement>('[data-entry]')];
  const params = new URLSearchParams(location.search);
+ const kindSelect = directory.querySelector<HTMLSelectElement>('[data-kind]');
+ const list = directory.querySelector<HTMLElement>('.catalog-list')!;
+ const normalize = (value: string) => value.normalize('NFKC').toLocaleLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim();
+ const index = entries.map(entry => {
+  const title = normalize(entry.dataset.title ?? '');
+  const keywords = normalize(entry.dataset.keywords ?? '');
+  const content = normalize(entry.dataset.search ?? '');
+  return { entry, title, keywords, content, compact: content.replaceAll(' ', '') };
+ });
  let category = filters.some(button => button.dataset.category === params.get('category')) ? params.get('category')! : '전체';
+ if (kindSelect && [...kindSelect.options].some(option => option.value === params.get('kind'))) {
+  kindSelect.value = params.get('kind')!;
+ }
  input.value = params.get('q') ?? '';
  const topInput = document.querySelector<HTMLInputElement>('.wiki-search input');
  function update(syncUrl = false) {
-  const terms = input.value.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  const query = normalize(input.value);
+  const terms = query.split(' ').filter(Boolean);
+  const compactQuery = query.replaceAll(' ', '');
+  const kind = kindSelect?.value ?? '전체';
+  const matchesQuery = (content: string, compact: string) => !query || compact.includes(compactQuery) || terms.every(term => content.includes(term));
   if (homeFeed) {
-   const showResults = terms.length > 0 || category !== '전체';
+   const showResults = terms.length > 0 || category !== '전체' || kind !== '전체';
    homeFeed.hidden = showResults;
    results.hidden = !showResults;
   }
@@ -155,12 +193,27 @@ if (directory) {
    if (active) link.setAttribute('aria-current', 'true');
    else link.removeAttribute('aria-current');
   });
-  let count = 0;
-  for (const entry of entries) {
-   const text = (entry.dataset.search ?? '').normalize('NFKC').toLocaleLowerCase();
-   entry.hidden = !(category === '전체' || entry.dataset.category === category) || !terms.every(term => text.includes(term));
-   if (!entry.hidden) count++;
+  const visible = [];
+  for (const item of index) {
+   const { entry } = item;
+   entry.hidden = (category !== '전체' && entry.dataset.category !== category) ||
+    (kind !== '전체' && entry.dataset.kindName !== kind) ||
+    !matchesQuery(item.content, item.compact);
+   const score = !query ? 0
+    : item.title === query ? 4
+    : item.title.replaceAll(' ', '').includes(compactQuery) ? 3
+    : matchesQuery(item.keywords, item.keywords.replaceAll(' ', '')) ? 2
+    : item.compact.includes(compactQuery) ? 1 : 0;
+   if (!entry.hidden) visible.push({ entry, score });
   }
+  visible.sort((a, b) => b.score - a.score);
+  const ordered = [...visible.map(row => row.entry), ...entries.filter(entry => entry.hidden)];
+  if (ordered.some((entry, i) => list.children[i] !== entry)) {
+   const focused = document.activeElement;
+   list.append(...ordered);
+   if (focused instanceof HTMLElement && list.contains(focused)) focused.focus({ preventScroll: true });
+  }
+  const count = visible.length;
   filters.forEach(button => { const selected = button.dataset.category === category; button.classList.toggle('selected', selected); button.setAttribute('aria-pressed', String(selected)); });
   directory!.querySelector('[data-result-count]')!.textContent = (terms.length ? '검색 결과' : category) + ' ' + count + '개';
   directory!.querySelector<HTMLElement>('.search-empty')!.hidden = count !== 0;
@@ -169,6 +222,7 @@ if (directory) {
    const url = new URL(location.href);
    input.value.trim() ? url.searchParams.set('q', input.value.trim()) : url.searchParams.delete('q');
    category !== '전체' ? url.searchParams.set('category', category) : url.searchParams.delete('category');
+   kind !== '전체' ? url.searchParams.set('kind', kind) : url.searchParams.delete('kind');
    history.replaceState(null, '', url);
   }
  }
@@ -178,14 +232,16 @@ if (directory) {
   event.preventDefault();
   input.value = '';
   category = link.dataset.homeCategory!;
+  if (kindSelect) kindSelect.value = '전체';
   update(true);
   document.querySelector<HTMLButtonElement>('.menu-toggle[aria-expanded=true]')?.click();
  }));
  input.addEventListener('input', () => update(true));
+ kindSelect?.addEventListener('change', () => update(true));
  filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.category!; update(true); }));
- directory.querySelectorAll('[data-reset]').forEach(button => button.addEventListener('click', () => { input.value = ''; category = '전체'; update(true); input.focus(); }));
- document.querySelectorAll<HTMLButtonElement>('[data-keyword]').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.keyword!; category = '전체'; update(true); input.focus({ preventScroll: true }); }));
+ directory.querySelectorAll('[data-reset]').forEach(button => button.addEventListener('click', () => { input.value = ''; category = '전체'; if (kindSelect) kindSelect.value = '전체'; update(true); input.focus(); }));
+ document.querySelectorAll<HTMLButtonElement>('[data-keyword]').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.keyword!; category = '전체'; if (kindSelect) kindSelect.value = '전체'; update(true); input.focus({ preventScroll: true }); }));
  update();
- if (!homeFeed && (params.has('q') || params.has('category'))) directory.scrollIntoView({ block: 'start' });
+ if (!homeFeed && (params.has('q') || params.has('category') || params.has('kind'))) directory.scrollIntoView({ block: 'start' });
 }
 </script>

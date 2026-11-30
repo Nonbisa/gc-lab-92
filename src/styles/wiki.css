@@ -215,3 +215,14 @@
   .portal-intro { align-items: flex-start; flex-direction: column; gap: 12px; }
   .portal-totals > div { text-align: left; }
 }
+.catalog-source { margin-top: 4px; color: var(--green); font-size: .8125rem; line-height: 1.45; }
+.catalog-kind-picker { display: flex; align-items: center; gap: 6px; font-size: .875rem; }
+.catalog-kind-picker select {
+  min-height: 38px;
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 7px;
+  background: white;
+  color: var(--ink);
+  font: inherit;
+}
