@@ -21,25 +21,25 @@ const liveTools = tools.filter(tool => tool.href);
 {Astro.site?.hostname === 'www.nonbisa.com' && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3535288587120077" crossorigin="anonymous"></script>}
 <slot name="head" />
 </head>
-<body>
+<body class:list={{ "wiki-home": current === "" }}>
 <a class="skip-link" href="#main-content">본문으로 이동</a>
 <header class="wiki-topbar">
 <a class="wiki-brand" href={sitePath()} aria-label="금천위키 홈"><span class="brand-mark">금천</span><span><b>금천위키</b><small>GEUMCHEON WIKI</small></span></a>
-<form class="wiki-search" action={sitePath()} role="search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="업무자료와 도구를 검색하세요" aria-label="업무자료와 도구 검색" /><button type="submit">검색</button></form>
-<nav class="top-links" aria-label="빠른 메뉴"><a href={sitePath('tools/')}>업무도구</a><a href={sitePath('guestbook/')}>방명록</a></nav>
+{current !== "" && <form class="wiki-search" action={sitePath()} role="search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="업무자료와 도구를 검색하세요" aria-label="업무자료와 도구 검색" /><button type="submit">검색</button></form>}
+<nav class="top-links" aria-label="빠른 메뉴"><a href={sitePath('guides/')}>업무자료</a><a href={sitePath('tools/')}>업무도구</a><a href={sitePath('guestbook/')}>방명록</a></nav>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">메뉴</button>
 </header>
 <div class="wiki-body">
 <aside class="wiki-sidebar" id="wiki-sidebar"><nav aria-label="주 메뉴">
-<p class="nav-label">나의 업무 공간</p>
+<p class="nav-label">둘러보기</p>
 {navigation.map(item => <a class:list={['side-link', { active: item.path ? current.startsWith(item.path) : current === '' }]} href={sitePath(item.path)} aria-current={(item.path ? current.startsWith(item.path) : current === '') ? 'page' : undefined}><span class="nav-icon" aria-hidden="true">{item.icon}</span><b>{item.label}</b></a>)}
 <p class="nav-label">계산 · 자동화</p>
 {liveTools.map(tool => <a class="side-link" href={sitePath(tool.href!)}><span class="nav-icon" aria-hidden="true"><img src={sitePath("assets/icons/" + tool.icon)} alt="" width="20" height="20" /></span><span>{tool.title}</span></a>)}
-<p class="nav-label">함께 만드는 위키</p>
+<p class="nav-label">사이트 정보</p>
 <a class="side-link" href={sitePath('guestbook/')}><span class="nav-icon" aria-hidden="true">☏</span><span>방명록</span></a>
 <a class="side-link" href={sitePath('changelog/')}><span class="nav-icon" aria-hidden="true">◷</span><span>변경 기록</span></a>
 <a class="side-link" href={sitePath('about/')}><span class="nav-icon" aria-hidden="true">ⓘ</span><span>사이트 소개</span></a>
-</nav><div class="sidebar-note"><b>금천의 업무를 한곳에</b><p>필요한 도구를 찾고,<br />반복되는 일을 조금 더 가볍게.</p></div>
+</nav>
 <a class="sidebar-source" href="https://github.com/GCHAHA92/gc-lab-92" target="_blank" rel="noopener noreferrer">GitHub · gc-lab-92</a></aside>
 <div class="wiki-main-wrap"><main id="main-content" tabindex="-1"><slot /></main>
 <footer class="wiki-footer"><div><b>금천위키</b><span>개인이 운영하는 업무·일상 도구 모음입니다.</span></div><nav aria-label="사이트 정보"><a href={sitePath('privacy/')}>개인정보처리방침</a><a href={sitePath('contact/')}>문의</a></nav></footer></div>

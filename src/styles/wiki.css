@@ -13,3 +13,88 @@
 @media(max-width:760px){html{scroll-padding-top:150px}.wiki-topbar{height:auto;min-height:132px;padding:14px 20px;grid-template-columns:1fr auto;gap:13px}.wiki-brand b{font-size:1.2rem}.wiki-brand small{font-size:.7rem}.brand-mark{width:38px;height:38px;border-radius:10px}.wiki-search{grid-column:1/-1;grid-row:2}.wiki-search input{font-size:.875rem}.top-links{display:none}.menu-toggle{display:block;border:1px solid #ffffff60;background:none;color:white;border-radius:6px;padding:10px 14px;font-size:.875rem}.wiki-body{display:block;min-height:calc(100vh - 132px)}.wiki-sidebar{display:none;position:fixed;top:132px;bottom:0;left:0;width:min(320px,100%);height:calc(100dvh - 132px);z-index:4;box-shadow:8px 0 30px #173f5520}.wiki-sidebar.is-open{display:flex}.sidebar-note{margin-top:24px}main{padding:22px 20px 36px;min-height:0}.breadcrumb{margin-bottom:18px}.wiki-hero{padding:28px 24px;min-height:0}.wiki-hero h1{font-size:1.8rem}.wiki-hero p{font-size:.9375rem}.wiki-summary{margin-bottom:30px}.section-heading h2{font-size:1.3rem}.section-heading>p{font-size:.8125rem}.directory{scroll-margin-top:150px}.directory-search input{padding:12px;font-size:.875rem}.directory-grid{gap:12px}.directory-card{padding:19px;min-height:225px}.directory-card h3{font-size:1rem}.wiki-callout{align-items:flex-start;flex-direction:column;padding:24px}.wiki-footer{flex-direction:column;padding:24px 20px}.hero{padding:25px}.hero h1,.page-intro h1{font-size:1.65rem}.mascot{display:none}.page-panel{padding:22px}.note-entry,.info-grid{grid-template-columns:1fr}.note-entry{gap:8px}.timeline article{grid-template-columns:1fr;gap:7px}}
 @media(max-width:460px){.directory-grid{grid-template-columns:1fr}.directory-card{min-height:0}.wiki-hero{padding:25px 20px}.wiki-hero h1{font-size:1.65rem}.section-heading{gap:10px}.filter{padding:9px 11px}.wiki-search{gap:4px}.wiki-search button{padding:10px 13px}}
 @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;transition:none!important}}
+/* Search and results are the main content on the catalog pages. */
+.wiki-home .wiki-topbar {
+  grid-template-columns: minmax(0, 1fr) auto;
+}
+.wiki-home .wiki-main-wrap main {
+  padding-top: clamp(28px, 4vw, 56px);
+}
+.catalog-intro { margin-bottom: 24px; }
+.catalog-intro h1 {
+  margin: 0;
+  font-size: clamp(1.65rem, 3vw, 2.5rem);
+  line-height: 1.25;
+  letter-spacing: -.055em;
+}
+.catalog-intro p {
+  margin: 10px 0 0;
+  color: var(--muted);
+  line-height: 1.6;
+}
+.directory .directory-search { margin-bottom: 12px; }
+.directory .directory-search input { min-height: 48px; }
+.directory .keyword-chips { margin: 0 0 24px; }
+.directory .keyword-chips button { padding: 6px 11px; }
+.catalog-toolbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  margin: 18px 0 10px;
+}
+.catalog-toolbar .filter-list { margin: 0; }
+.catalog-count {
+  margin: 0 0 0 auto;
+  color: var(--muted);
+  font-size: .875rem;
+  white-space: nowrap;
+}
+.catalog-list {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: white;
+}
+.catalog-list:not(:has(.catalog-entry:not([hidden]))) { display: none; }
+.catalog-entry + .catalog-entry { border-top: 1px solid var(--line); }
+.catalog-entry a {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 14px 20px;
+  padding: 15px 18px;
+}
+.catalog-entry a:hover { background: #f2f8f5; }
+.catalog-entry a:focus-visible { outline-offset: -4px; }
+.catalog-copy strong { display: block; font-size: 1.0625rem; letter-spacing: -.02em; }
+.catalog-copy p { margin: 4px 0 0; color: var(--muted); font-size: .9375rem; line-height: 1.55; }
+.catalog-meta {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  flex-wrap: wrap;
+  gap: 8px;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.catalog-kind {
+  padding: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 5px;
+  color: var(--navy);
+  background: var(--soft);
+}
+.catalog-kind-tool { color: #185f49; background: #e8f5ee; border-color: #cfe8dc; }
+
+@media (max-width: 760px) {
+  .wiki-home .wiki-topbar { height: 68px; min-height: 0; }
+  .wiki-home .wiki-sidebar { top: 68px; height: calc(100dvh - 68px); }
+  .wiki-home .directory { scroll-margin-top: 0; }
+  .catalog-entry a { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 13px 14px; }
+  .catalog-meta { justify-content: flex-start; }
+}
