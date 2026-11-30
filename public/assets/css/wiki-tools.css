@@ -1,0 +1,234 @@
+/* Shared presentation for the standalone wiki tools. */
+.wiki-tool {
+  --tool-ink: #19384b;
+  --tool-navy: #173f55;
+  --tool-green: #078562;
+  --tool-line: #dce6eb;
+  --tool-muted: #526976;
+  --tool-soft: #f4f7f9;
+  --tool-mint: #e6f4ee;
+  --ink: var(--tool-ink);
+  --navy: var(--tool-navy);
+  --brand: var(--tool-green);
+  --brand-dark: #05674d;
+  --border: var(--tool-line);
+  background: var(--tool-soft);
+  color: var(--tool-ink);
+  font: 1rem/1.6 Arial, "Malgun Gothic", sans-serif;
+  min-height: 100vh;
+  height: auto;
+  margin: 0;
+  padding: 0;
+}
+.wiki-tool::after { content: none; }
+.wiki-tool :focus-visible { outline: 3px solid #bb7900; outline-offset: 3px; }
+.wiki-tool :is(input, select, textarea, button) { font-family: inherit; }
+
+.tool-nav {
+  background: var(--tool-navy);
+  color: white;
+}
+.tool-nav-inner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  width: min(1240px, 100%);
+  min-height: 70px;
+  margin: auto;
+  padding: 10px clamp(16px, 4vw, 32px);
+}
+.tool-nav a {
+  color: inherit;
+  text-decoration: none;
+  font-weight: 700;
+}
+.tool-brand { display: inline-flex; align-items: center; gap: 10px; font-size: 1.25rem; }
+.tool-brand span {
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  border-radius: 10px;
+  background: #ffc53d;
+  color: #0e2e41;
+  font-size: .9rem;
+}
+.tool-nav a:last-child {
+  padding: 8px 12px;
+  border: 1px solid #ffffff50;
+  border-radius: 8px;
+  font-size: .875rem;
+}
+.tool-nav a:last-child:hover { background: #ffffff20; }
+
+.wiki-tool .desktop { min-height: 0; padding: 0; }
+.wiki-tool .window {
+  width: min(1180px, calc(100% - 32px));
+  margin: clamp(16px, 4vw, 40px) auto 0;
+  border: 1px solid var(--tool-line);
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 8px 28px #173f550a;
+  animation: none;
+}
+.wiki-tool :is(.content, .app) {
+  width: auto;
+  padding: clamp(16px, 3.6vw, 40px);
+}
+.wiki-tool h1 {
+  color: #0e2e41;
+  font: 800 clamp(1.5rem, 3vw, 2.35rem)/1.3 Arial, "Malgun Gothic", sans-serif;
+  letter-spacing: -.045em;
+  margin: 0 0 8px;
+  text-shadow: none;
+}
+.wiki-tool :is(.hero, .heading) {
+  border-bottom: 1px solid var(--tool-line);
+  padding-bottom: 20px;
+}
+.wiki-tool :is(.hero p, .heading p) {
+  color: var(--tool-muted);
+  font: 1rem/1.65 Arial, "Malgun Gothic", sans-serif;
+}
+.wiki-tool :is(.heading-icon, .logo-badge) {
+  border: 0;
+  border-radius: 12px;
+  background: var(--tool-mint);
+  color: var(--tool-green);
+  box-shadow: none;
+}
+.wiki-tool :is(.privacy, .criteria, .guide-scroll, .metric, .tablebox, .errcard,
+  .setting-pane, .result-box, .dropdown-panel, .url-bar) {
+  border: 1px solid var(--tool-line);
+  border-radius: 10px;
+  box-shadow: none;
+}
+.wiki-tool :is(.privacy, .notice.ok) {
+  background: var(--tool-mint);
+  color: #205943;
+}
+.wiki-tool .privacy { font-size: .875rem; }
+.wiki-tool .menubar {
+  padding: 12px clamp(16px, 3.6vw, 40px);
+  background: var(--tool-soft);
+  border-bottom: 1px solid var(--tool-line);
+  border-radius: 16px 16px 0 0;
+}
+.wiki-tool :is(.criteria summary, .dropdown-panel) { background: var(--tool-soft); }
+.wiki-tool .criteria summary { border-radius: 10px; font-weight: 700; }
+.wiki-tool .criteria-body { border-top: 1px solid var(--tool-line); font-size: .875rem; }
+.wiki-tool .guide-scroll { max-width: 100%; }
+.wiki-tool .lightbox-close { border: 0; border-radius: 8px; background: white; }
+.wiki-tool .upload {
+  position: relative;
+  border: 2px dashed #89b9a8;
+  border-radius: 12px;
+  background: #f2faf6;
+}
+.wiki-tool .upload:hover, .wiki-tool .upload.drag { background: var(--tool-mint); transform: none; }
+.wiki-tool .upload input {
+  display: block;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+}
+.wiki-tool .upload:focus-within { outline: 3px solid #bb7900; outline-offset: 3px; }
+.wiki-tool .notice {
+  background: #edf4f8;
+  color: var(--tool-navy);
+  border: 1px solid var(--tool-line);
+  border-radius: 10px;
+  font-size: .875rem;
+}
+.wiki-tool .notice strong { color: inherit; }
+.wiki-tool .notice span { animation: none; }
+.wiki-tool .notice.error { background: #fef1f1; color: #8e2525; }
+.wiki-tool .metric:nth-child(2), .wiki-tool .checkcard { background: #fff8e7; }
+.wiki-tool .metric:nth-child(3) { background: #fff1f1; }
+.wiki-tool .tabs { border-bottom: 0; flex-wrap: wrap; }
+.wiki-tool th { background: var(--tool-navy); }
+.wiki-tool :is(th, td) { border-color: var(--tool-line); }
+.wiki-tool tbody tr:nth-child(even) { background: var(--tool-soft); }
+.wiki-tool .errorgrid { grid-template-columns: repeat(auto-fit, minmax(min(230px, 100%), 1fr)); }
+.wiki-tool .errcard { gap: 8px; text-align: left; }
+.wiki-tool :is(.btn, .primary, .secondary, .tab, .btn-ghost, .setting-tab) {
+  min-height: 42px;
+  border: 1px solid #c8d9e2;
+  border-radius: 8px;
+  background: white;
+  color: var(--tool-ink);
+  box-shadow: none;
+  transform: none;
+  font: 700 .875rem/1.4 Arial, "Malgun Gothic", sans-serif;
+}
+.wiki-tool :is(.btn, .primary, .secondary, .tab, .btn-ghost, .setting-tab):hover {
+  border-color: var(--tool-green);
+}
+.wiki-tool :is(.primary, .tab.active, .setting-tab.active, #downloadPngBtn) {
+  border-color: var(--tool-green);
+  background: var(--tool-green);
+  color: white;
+}
+.wiki-tool :is(.primary, .tab.active, .setting-tab.active, #downloadPngBtn):hover {
+  background: #05674d;
+}
+.tool-leave .panel, .tool-qr .panel {
+  min-width: 0;
+  border: 1px solid var(--tool-line);
+  border-radius: 12px;
+  box-shadow: none;
+}
+.tool-leave .panel-title {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--tool-line);
+  border-radius: 12px 12px 0 0;
+  background: var(--tool-soft);
+}
+.tool-leave .form { height: auto; }
+.tool-leave .unit { font-size: .8125rem; }
+.tool-leave .screen { border: 1px solid #cae6d9; border-radius: 10px; background: var(--tool-mint); color: #165d46; }
+.tool-leave .screen small { color: #28634f; }
+.tool-leave .amount { text-shadow: none; }
+.tool-leave .row { border-bottom: 1px solid var(--tool-line); }
+.wiki-tool :is(.field input, .field select, .url-bar input) {
+  border: 1px solid #c8d9e2;
+  border-radius: 7px;
+  box-shadow: none;
+  font-size: .9375rem;
+}
+.tool-leave .field input[readonly] { background: var(--tool-soft); color: var(--tool-ink); }
+.tool-qr header h1 { justify-content: flex-start; }
+.tool-qr .workbench { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: start; }
+.tool-qr .panel { height: auto; min-height: 0; }
+.tool-qr .preview-panel .result-box { min-height: 300px; z-index: auto; }
+.tool-qr .label-with-info { white-space: normal; }
+.tool-qr .info-tip { border: 1px solid #94b6a8; background: var(--tool-mint); }
+.tool-qr .info-tip::after {
+  width: min(200px, 55vw);
+  right: -20px;
+  left: auto;
+  border: 1px solid var(--tool-line);
+  border-radius: 8px;
+  background: white;
+  box-shadow: 0 4px 15px #173f551a;
+}
+.wiki-tool .gc-policy-footer {
+  width: min(1180px, calc(100% - 32px));
+  margin: 16px auto 28px;
+  padding: 16px;
+  border: 0;
+  border-top: 1px solid var(--tool-line);
+  background: transparent;
+  color: var(--tool-muted);
+  font-size: .8125rem;
+}
+@media (max-width: 900px) {
+  .tool-qr .workbench { grid-template-columns: 1fr; }
+}
+@media (max-width: 480px) {
+  .wiki-tool .window { width: calc(100% - 20px); }
+  .tool-qr .preview-panel .result-box { min-height: 240px; }
+  .tool-qr .field-grid { grid-template-columns: 1fr; }
+}

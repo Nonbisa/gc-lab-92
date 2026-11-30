@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#164a43"><title>연가보상비 계산기 | 임시 사이트</title>
+<title>연가보상비 계산기 | 금천위키</title>
 <meta name="description" content="호봉제·연봉제 등 유형에 따라 연가보상비를 계산하는 브라우저 도구입니다.">
 <link rel="canonical" href="https://www.nonbisa.com/tools/leave/">
 <style>
@@ -19,17 +19,25 @@ button,input,select{font:inherit}.desktop{min-height:100dvh;padding:24px 20px 76
 .taskbar{position:fixed;z-index:80;left:0;right:0;bottom:0;height:47px;display:flex;align-items:center;gap:6px;padding:4px 6px;background:#d3cfc2;border-top:3px solid #fff;box-shadow:0 -3px var(--ink)}.start{height:34px;padding:0 13px;border:3px solid var(--ink);background:var(--yellow);font:1000 14px "Courier New"}.task{height:34px;max-width:320px;flex:0 1 auto;padding:7px 11px;border:2px solid var(--ink);background:#eee;box-shadow:inset 2px 2px #777;font-weight:900;overflow:hidden;white-space:nowrap}.clock{margin-left:auto;min-width:86px;padding:7px 8px;border:2px solid #777;background:#eee;text-align:center;font-weight:900}.hidden{display:none!important}
 @media(max-width:720px){.desktop{padding:10px 9px 68px}.content{padding:17px}.workspace{grid-template-columns:1fr}.tabs{grid-template-columns:1fr}.form{height:auto}.field{grid-template-columns:1fr;gap:6px}.hint{grid-column:1;margin-top:-3px}.heading-icon{width:58px;height:58px;flex-basis:58px;font-size:30px}.menubar{gap:12px}.task{max-width:none}.clock{min-width:72px;font-size:12px}}
 </style>
-<link rel="stylesheet" href="../../assets/css/desktop.css">
+<meta name="theme-color" content="#173f55">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3535288587120077" crossorigin="anonymous"></script>
 <style>
 .gc-policy-footer{position:relative;z-index:120;width:min(1180px,calc(100% - 36px));margin:18px auto 62px;padding:10px 14px;text-align:center;font:700 12px/1.5 "Malgun Gothic",sans-serif;color:#33403d;background:#fff9e4;border:2px solid #191c1b;box-sizing:border-box}
 .gc-policy-footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gc-policy-footer span{margin:0 7px}
 </style>
+<link rel="stylesheet" href="../../assets/css/wiki-tools.css">
 </head>
-<body data-gc-root="../../" data-gc-task-icon="assets/icons/leave.svg" data-gc-task-title="연가보상비 계산기">
+<body class="wiki-tool tool-leave">
+<nav class="tool-nav" aria-label="사이트 메뉴">
+  <div class="tool-nav-inner">
+    <a class="tool-brand" href="../../"><span>금천</span>금천위키</a>
+    <a href="../">전체 업무도구</a>
+  </div>
+</nav>
+
 <div class="desktop"><main class="window">
-  <div class="titlebar"><span class="name"><img class="gc-app-icon" src="../../assets/icons/leave.svg" alt="">연가보상비 계산기.EXE</span><button class="control" type="button" aria-label="최소화">_</button><button class="control" type="button" aria-label="최대화">□</button><button class="control" type="button" onclick="location.href='../../'" aria-label="임시 사이트로 돌아가기">×</button></div>
-  <div class="menubar"><a href="../../">← 홈</a><details class="menu-dropdown"><summary>도움말</summary><div class="dropdown-panel"><a href="./leave-pay-guideline.pdf" target="_blank" rel="noopener">연가보상비 규정</a></div></details></div>
+
+  <div class="menubar"><details class="menu-dropdown"><summary>도움말</summary><div class="dropdown-panel"><a href="./leave-pay-guideline.pdf" target="_blank" rel="noopener">연가보상비 규정</a></div></details></div>
   <div class="content">
     <header class="heading"><div class="heading-icon"><img src="../../assets/icons/leave.svg" alt=""></div><div><h1>연가보상비 계산기</h1><p>금천구 연가보상비 예상 금액을 간단히 확인합니다.</p></div></header>
     <div class="tabs" role="tablist" aria-label="근무유형">
@@ -38,7 +46,7 @@ button,input,select{font:inherit}.desktop{min-height:100dvh;padding:24px 20px 76
       <button class="tab" data-mode="part" role="tab" aria-selected="false">시간선택제임기제</button>
     </div>
     <div class="workspace">
-      <section class="panel"><div class="panel-title">▣ 기본정보 입력</div><form class="form" id="calculator">
+      <section class="panel"><div class="panel-title">기본정보 입력</div><form class="form" id="calculator">
         <div id="regularFields">
           <div class="field"><label for="grade">직급</label><select id="grade"><option value="9">9급</option><option value="8">8급</option><option value="7" selected>7급</option><option value="6">6급</option></select></div>
           <div class="field"><label for="step">호봉</label><select id="step"></select></div>
@@ -54,9 +62,9 @@ button,input,select{font:inherit}.desktop{min-height:100dvh;padding:24px 20px 76
         </div>
         <div class="field" id="daysField"><label for="days">연가보상일수</label><div class="input-wrap"><input id="days" type="number" min="0" max="20" step="0.125" value="16"><span class="unit">일</span></div><div class="hint"> 2025년 금천구 연가보상일수 : 16일<BR>(행지과-35266, 2025.11.27) </div></div>
         <div class="field hidden" id="hoursField"><label for="leaveHours">연가보상시간</label><div class="input-wrap"><input id="leaveHours" type="number" min="0" max="160" step="1" value="112"><span class="unit">시간</span></div><div class="hint">주 35시간 기준 16일은 112시간입니다.</div></div>
-        <div class="actions"><button class="primary" type="submit">▶ 계산하기</button><button class="secondary" id="resetBtn" type="button">초기화</button></div>
+        <div class="actions"><button class="primary" type="submit">계산하기</button><button class="secondary" id="resetBtn" type="button">초기화</button></div>
       </form></section>
-      <section class="panel result" aria-live="polite"><div class="panel-title">▣ 예상 지급액</div><div class="screen"><small>올해의 연가 보상비는...</small><div class="amount" id="resultAmount">0원</div><small>세전 예상액</small></div><div class="breakdown"><div class="row"><span>기준금액</span><strong id="baseAmount">-</strong></div><div class="row"><span id="unitLabel">1일 보상액</span><strong id="unitAmount">-</strong></div><div class="row"><span>보상 일수</span><strong id="leaveAmount">-</strong></div></div></section>
+      <section class="panel result" aria-live="polite"><div class="panel-title">예상 지급액</div><div class="screen"><small>올해의 연가 보상비는...</small><div class="amount" id="resultAmount">0원</div><small>세전 예상액</small></div><div class="breakdown"><div class="row"><span>기준금액</span><strong id="baseAmount">-</strong></div><div class="row"><span id="unitLabel">1일 보상액</span><strong id="unitAmount">-</strong></div><div class="row"><span>보상 일수</span><strong id="leaveAmount">-</strong></div></div></section>
     </div>
     <div class="notice"><strong>🔒 모든 계산은 브라우저 안에서만 처리됩니다.</strong><br>입력한 모든 정보는 저장되거나 서버로 전송되지 않습니다.</div>
     <p class="source">※ 2026년 일반직 봉급표 및 지방공무원 연가보상비 산식을 반영한 참고용 계산기입니다. 실제 지급액과 상이할 수 있습니다.</p>
@@ -88,6 +96,5 @@ function calculate(e){e?.preventDefault();let base,rate,unit,total,leave;
 document.querySelectorAll('.tab').forEach(b=>b.addEventListener('click',()=>setMode(b.dataset.mode)));$('#grade').addEventListener('change',updateSteps);$('#step').addEventListener('change',updateSalary);$('#calculator').addEventListener('submit',calculate);$('#resetBtn').addEventListener('click',()=>{document.querySelector('#calculator').reset();updateSteps();setMode('regular')});
 updateSteps();calculate();
 </script>
-<script src="../../assets/js/desktop.js"></script>
 <footer class="gc-policy-footer" aria-label="사이트 정책 및 문의"><a href="../../privacy/">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../../contact/">문의</a></footer>
 </body></html>

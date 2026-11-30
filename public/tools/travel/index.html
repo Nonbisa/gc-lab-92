@@ -2,7 +2,7 @@
 <html lang="ko">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#143d38"><title>출장여비 검증.exe</title>
+<title>출장여비 검증 | 금천위키</title>
 <meta name="description" content="출장 내역 엑셀을 브라우저에서 검증해 여비 오류·확인사항과 지급예정액을 점검하는 도구입니다.">
 <link rel="canonical" href="https://www.nonbisa.com/tools/travel/">
 <script src="https://cdn.jsdelivr.net/npm/xlsx-js-style@1.2.0/dist/xlsx.bundle.js"></script>
@@ -19,16 +19,24 @@ body:after{content:"";position:fixed;inset:0;z-index:99;pointer-events:none;back
 .taskbar{position:fixed;z-index:80;left:0;right:0;bottom:0;height:47px;padding:4px 6px;display:flex;align-items:center;gap:6px;background:#d3cfc2;border-top:3px solid #fff;box-shadow:0 -3px var(--ink)}.start{height:34px;padding:0 13px;border:3px solid var(--ink);background:var(--yellow);font:1000 14px inherit}.task{height:34px;flex:0 1 auto;max-width:310px;padding:7px 11px;border:2px solid var(--ink);box-shadow:inset 2px 2px #777;background:#eee;font-weight:900}.clock{margin-left:auto;min-width:86px;border:2px solid #777;background:#eee;padding:7px 8px;font-weight:900}
 @media(max-width:700px){body{padding:0 0 57px}.window{border-left:0;border-right:0;box-shadow:none}.hero{display:block}.privacy{margin-top:16px;max-width:none}.summary{grid-template-columns:1fr}.errorgrid{grid-template-columns:1fr}.content{padding:18px}.task{max-width:none}h1{letter-spacing:-2px}}
 </style>
-<link rel="stylesheet" href="../../assets/css/desktop.css">
+<meta name="theme-color" content="#173f55">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3535288587120077" crossorigin="anonymous"></script>
 <style>
 .gc-policy-footer{position:relative;z-index:120;width:min(1180px,calc(100% - 36px));margin:18px auto 62px;padding:10px 14px;text-align:center;font:700 12px/1.5 "Malgun Gothic",sans-serif;color:#33403d;background:#fff9e4;border:2px solid #191c1b;box-sizing:border-box}
 .gc-policy-footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gc-policy-footer span{margin:0 7px}
 </style>
+<link rel="stylesheet" href="../../assets/css/wiki-tools.css">
 </head>
-<body data-gc-root="../../" data-gc-task-icon="assets/icons/travel.svg" data-gc-task-title="출장여비 검증">
-<main class="window"><div class="titlebar"><b><img class="gc-app-icon" src="../../assets/icons/travel.svg" alt="">출장여비 검증.EXE</b><button class="ctl">_</button><button class="ctl">□</button><button class="ctl" type="button" onclick="location.href='../../'" aria-label="임시 사이트로 돌아가기">×</button></div><div class="menu"><a href="../../">← 홈</a><span>검사</span>　<span>도움말</span></div><div class="content">
-<section class="hero"><div><span class="tag">INTERNAL WORK TOOL / BROWSER MODE</span><h1>출장여비 검증</h1><p> 결재완료된 출장 내역을 기준으로<br>여비를 계산하고 결과를 표로 보여줍니다.</p></div><div class="privacy">🔒 개인정보 보호 모드<br>모든 계산은 현재 브라우저 안에서만 처리되며, 선택한 파일과 결과는 외부 서버로 전송되거나 저장되지 않습니다.</div></section>
+<body class="wiki-tool tool-travel">
+<nav class="tool-nav" aria-label="사이트 메뉴">
+  <div class="tool-nav-inner">
+    <a class="tool-brand" href="../../"><span>금천</span>금천위키</a>
+    <a href="../">전체 업무도구</a>
+  </div>
+</nav>
+
+<main class="window"><div class="content">
+<section class="hero"><div><h1>출장여비 검증</h1><p> 결재완료된 출장 내역을 기준으로<br>여비를 계산하고 결과를 표로 보여줍니다.</p></div><div class="privacy">🔒 개인정보 보호 모드<br>모든 계산은 현재 브라우저 안에서만 처리되며, 선택한 파일과 결과는 외부 서버로 전송되거나 저장되지 않습니다.</div></section>
 <details class="criteria">
  <summary>📋 점검 기준 보기 — 오류 4종·확인사항 4종</summary>
  <div class="criteria-body"><ul>
@@ -160,6 +168,5 @@ $('#file').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)r
 const dz=$('#dropzone');['dragenter','dragover'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(x=>dz.addEventListener(x,e=>{e.preventDefault();dz.classList.remove('drag')}));dz.addEventListener('drop',e=>{const f=e.dataTransfer.files[0];if(f){const dt=new DataTransfer();dt.items.add(f);$('#file').files=dt.files;$('#file').dispatchEvent(new Event('change'))}});
 document.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{document.querySelectorAll('.tab').forEach(x=>x.classList.remove('active'));b.classList.add('active');['summaryPanel','errorPanel'].forEach(id=>$('#'+id).classList.toggle('hidden',id!==b.dataset.panel))});$('#download').onclick=exportExcel;$('#reset').onclick=()=>location.reload();const lightbox=$('#guideLightbox');function closeGuide(){lightbox.classList.add('hidden')}$('#guideImage').onclick=()=>lightbox.classList.remove('hidden');$('#closeGuide').onclick=closeGuide;lightbox.onclick=e=>{if(e.target===lightbox)closeGuide()};document.addEventListener('keydown',e=>{if(e.key==='Escape')closeGuide()});
 </script>
-<script src="../../assets/js/desktop.js"></script>
 <footer class="gc-policy-footer" aria-label="사이트 정책 및 문의"><a href="../../privacy/">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../../contact/">문의</a></footer>
 </body></html>

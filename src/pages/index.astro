@@ -1,52 +1,14 @@
 ---
-import DesktopPage from '../layouts/DesktopPage.astro';
-import Hero from '../components/Hero.astro';
-import ToolCard from '../components/ToolCard.astro';
+import WikiPage from '../layouts/WikiPage.astro';
+import WikiDirectory from '../components/WikiDirectory.astro';
 import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
-
-const nav = [
-  { label: 'Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Notes', path: 'notes/' },
-  { label: 'About', path: 'about/' },
-  { label: 'Guestbook', path: 'guestbook/' },
-];
-
-const shortcuts = [
-  { label: 'MY_TOOLS', image: 'assets/icons/folder.svg', path: 'tools/' },
-  { label: '새올', image: 'assets/images/saeol.ico', message: '새올행정시스템 바로가기입니다.' },
-  { label: 'ABOUT_ME', image: 'assets/icons/computer.svg', path: 'about/' },
-  { label: 'NOTES', image: 'assets/icons/notebook.svg', path: 'notes/' },
-  { label: '방명록', image: 'assets/icons/guestbook.svg', path: 'guestbook/' },
-  { label: 'TRASH', image: 'assets/icons/trash.svg', message: '삭제된 아이디어도 언젠가 부활할 수 있습니다.' },
-];
+const readyCount = tools.filter(tool => tool.href && tool.title !== '방명록').length;
 ---
-
-<DesktopPage
-  pageTitle="임시 사이트"
-  description="반복되는 업무를 조금 편하게 만드는 작업실"
-  windowTitle="임시_사이트.EXE"
-  taskTitle="임시_사이트.EXE"
-  nav={nav}
-  shortcuts={shortcuts}
-  closeMessage="작업은 종료되지 않습니다."
-  startMessage="원하는 폴더를 열어보세요."
->
-  <Hero
-    eyebrow="NONBISA.COM · PERSONAL LAB"
-    title="임시 사이트"
-    lines={['반복되는 업무를 조금 편하게 만드는', '엑셀기반 도구와 개인 기록장']}
-    mascot={sitePath('assets/images/geumcheon-hankki-logo.png')}
-  />
-  <div class="section-head"><h2>▣ INSTALLED TOOLS</h2><p><span class="blink">●</span> SYSTEM ONLINE</p></div>
-  <section class="tool-grid">
-    {tools.map((tool) => <ToolCard tool={tool} href={tool.href ? sitePath(tool.href) : undefined} />)}
-  </section>
-  <nav class="pager" id="pager" aria-label="도구 목록 페이지" hidden>
-    <button id="prevPage" type="button" aria-label="이전 도구 4개">&lt;</button>
-    <strong class="page-label" id="pageLabel">1 / 1</strong>
-    <button id="nextPage" type="button" aria-label="다음 도구 4개">&gt;</button>
-  </nav>
-  <div class="terminal"><b>C:\임시_사이트&gt;</b> 새로운 생각을 실행 가능한 무언가로 만드는 중... <span class="cursor"></span></div>
-</DesktopPage>
+<WikiPage pageTitle="금천위키 | 업무를 조금 더 가볍게" description="출장여비 검증, 연가보상비 계산, QR 생성까지. 금천의 업무도구와 기록을 한곳에서 찾으세요.">
+<div class="breadcrumb">금천위키 <span>/</span> 홈</div>
+<section class="wiki-hero"><div><span class="eyebrow">사람 · 소통 · 실용</span><h1>찾느라 헤매지 않도록,<br /><strong>금천의 업무를 한곳에.</strong></h1><p>필요한 도구를 찾는 순간부터 일을 마칠 때까지.<br />반복되는 업무를 조금 더 편하게 만듭니다.</p><div class="keyword-chips"><span>빠른 검색</span>{['출장비', '연가', 'QR'].map(keyword => <button type="button" data-keyword={keyword}>{keyword}</button>)}</div></div><div class="hero-art" aria-hidden="true"><span class="art-orbit"></span><span class="art-card art-green">금</span><span class="art-card art-orange">천</span><span class="art-label">일하는 우리를 위한 작은 도구함</span></div></section>
+<section class="wiki-summary" aria-label="위키 안내"><div><span class="summary-icon" aria-hidden="true">▦</span><p><b>{readyCount}개의 도구</b><span>설치 없이 바로 사용</span></p></div><div><span class="summary-icon" aria-hidden="true">⌕</span><p><b>한 번에 찾는 검색</b><span>도구부터 기록과 메모까지</span></p></div><a href={sitePath('guestbook/')}><span class="summary-icon" aria-hidden="true">☏</span><p><b>함께 나누는 아이디어</b><span>방명록에 의견을 남겨주세요</span></p></a></section>
+<WikiDirectory />
+<section class="wiki-callout"><div><span class="eyebrow">SMALL TOOLS, BETTER WORK</span><h2>작은 불편에서 시작한 도구들</h2><p>직접 쓰면서 만들고, 조금씩 고쳐 나갑니다. 필요한 기능이나 개선할 점이 있다면 알려주세요.</p></div><a class="secondary" href={sitePath('guestbook/')}>의견 남기기</a></section>
+</WikiPage>

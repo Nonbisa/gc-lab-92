@@ -10,10 +10,8 @@ const staticPaths = [
   'privacy/',
   'tools/',
   'tools/travel/',
-  'tools/lunch/',
   'tools/leave/',
   'tools/qr/',
-  'tools/fingerprint/',
 ];
 
 function escapeXml(value: string) {

@@ -1,49 +1,9 @@
 ---
-import DesktopPage from '../../layouts/DesktopPage.astro';
-import Hero from '../../components/Hero.astro';
-import ToolCard from '../../components/ToolCard.astro';
-import { tools } from '../../data/tools';
-import { sitePath } from '../../lib/paths';
-
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Changelog', path: 'changelog/' },
-];
-
-const shortcuts = [
-  { label: 'HOME', image: 'assets/icons/computer.svg', path: '' },
-  { label: '방명록', image: 'assets/icons/guestbook.svg', path: 'guestbook/' },
-  { label: 'NOTES', image: 'assets/icons/notebook.svg', path: 'notes/' },
-  { label: 'TRASH', image: 'assets/icons/trash.svg', message: '삭제된 아이디어도 언젠가 부활할 수 있습니다.' },
-];
+import WikiPage from '../../layouts/WikiPage.astro';
+import WikiDirectory from '../../components/WikiDirectory.astro';
 ---
-
-<DesktopPage
-  pageTitle="MY TOOLS | 임시 사이트"
-  description="임시 사이트의 업무·일상 도구 모음"
-  windowTitle="MY_TOOLS.EXE"
-  windowIcon="assets/icons/folder.svg"
-  taskTitle="MY_TOOLS.EXE"
-  taskIcon="assets/icons/folder.svg"
-  nav={nav}
-  shortcuts={shortcuts}
->
-  <Hero
-    eyebrow="★ SMALL TOOLS / BIG BREAKS ★"
-    title="MY TOOLS"
-    lines={['반복되는 업무를', '조금 덜어주는 도구 모음']}
-    mascot={sitePath('assets/images/geumcheon-hankki-logo.png')}
-  />
-  <div class="section-head"><h2>▣ INSTALLED TOOLS</h2><p><span class="blink">●</span> SYSTEM ONLINE</p></div>
-  <section class="tool-grid">
-    {tools.map((tool) => <ToolCard tool={tool} href={tool.href ? sitePath(tool.href) : undefined} />)}
-  </section>
-  <nav class="pager" id="pager" aria-label="도구 목록 페이지" hidden>
-    <button id="prevPage" type="button" aria-label="이전 도구 4개">&lt;</button>
-    <strong class="page-label" id="pageLabel">1 / 1</strong>
-    <button id="nextPage" type="button" aria-label="다음 도구 4개">&gt;</button>
-  </nav>
-  <p class="disclaimer">※ 개인적으로 만든 홈페이지이며, 공식 업무시스템이 아닙니다.</p>
-  <div class="terminal"><b>C:\임시_사이트\TOOLS&gt;</b> 필요한 프로그램을 선택하세요. <span class="cursor"></span></div>
-</DesktopPage>
+<WikiPage pageTitle="업무도구 | 금천위키" description="계산, 점검, 자동화. 필요한 업무도구를 검색하고 바로 사용하세요.">
+<div class="breadcrumb">금천위키 <span>/</span> 업무도구</div>
+<section class="page-intro"><span class="eyebrow">CALCULATE &amp; AUTOMATE</span><h1>반복되는 일은 도구에 맡기세요.</h1><p>계산부터 엑셀 점검까지, 필요한 도구를 골라 바로 시작하세요.</p></section>
+<WikiDirectory toolsOnly />
+</WikiPage>

@@ -42,7 +42,7 @@ try {
   };
 
   await mkdir('public/data', { recursive: true });
-  await writeFile('public/data/restaurants.json', JSON.stringify(payload, null, 2) + '\n', 'utf8');
+  await writeFile('archive/data/restaurants.json', JSON.stringify(payload, null, 2) + '\n', 'utf8');
   console.log(`Exported ${restaurants.length} public restaurant records.`);
 } finally {
   await client.close();

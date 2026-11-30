@@ -28,14 +28,6 @@ export const tools: ToolItem[] = [
     statusType: 'live',
   },
   {
-    title: '금천한끼',
-    description: '오늘 점심 뭐먹지?',
-    icon: '🍚',
-    href: 'tools/lunch/',
-    status: '사용 가능',
-    statusType: 'live',
-  },
-  {
     title: '연가보상비 계산기',
     description: '직급·호봉으로 예상 지급액 계산',
     icon: '💰',
@@ -49,14 +41,6 @@ export const tools: ToolItem[] = [
     icon: '▦',
     href: 'tools/qr/',
     status: '사용 가능',
-    statusType: 'live',
-  },
-  {
-    title: '중간지문 점검',
-    description: '주말 출퇴근시간과 지문인식 내역 비교',
-    icon: '☝️',
-    href: 'tools/fingerprint/',
-    status: '실험 중',
     statusType: 'live',
   },
   {

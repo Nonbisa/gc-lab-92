@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
-  <title>QR코드 생성기 | 임시 사이트</title>
+  <title>QR코드 생성기 | 금천위키</title>
 <meta name="description" content="URL을 입력해 QR 코드를 생성하고 PNG·JPG·클립보드로 저장하는 브라우저 도구입니다.">
 <link rel="canonical" href="https://www.nonbisa.com/tools/qr/">
   <style>
@@ -76,28 +76,36 @@
     .taskbar{position:fixed;z-index:80;left:0;right:0;bottom:0;height:47px;display:flex;align-items:center;gap:6px;padding:4px 6px;background:#d3cfc2;border-top:3px solid #fff;box-shadow:0 -3px var(--ink)}.start{height:34px;padding:0 13px;border:3px solid var(--ink);background:var(--yellow);font:1000 14px "Courier New"}.task{height:34px;max-width:280px;padding:7px 11px;border:2px solid var(--ink);background:#eee;box-shadow:inset 2px 2px #777;font-weight:900;white-space:nowrap}.clock{margin-left:auto;min-width:86px;padding:7px 8px;border:2px solid #777;background:#eee;text-align:center;font-weight:900}
     @media(max-width:900px){.desktop{padding:10px 9px 65px}.workbench{grid-template-columns:1fr}.panel{height:auto;min-height:480px}.window{width:100%}.url-bar{grid-template-columns:1fr}.settings-panel .field-grid{grid-template-columns:1fr}}
   </style>
-  <link rel="stylesheet" href="../../assets/css/desktop.css">
+  <meta name="theme-color" content="#173f55">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3535288587120077" crossorigin="anonymous"></script>
 <style>
 .gc-policy-footer{position:relative;z-index:120;width:min(1180px,calc(100% - 36px));margin:18px auto 62px;padding:10px 14px;text-align:center;font:700 12px/1.5 "Malgun Gothic",sans-serif;color:#33403d;background:#fff9e4;border:2px solid #191c1b;box-sizing:border-box}
 .gc-policy-footer a{color:inherit;text-decoration:underline;text-underline-offset:2px}.gc-policy-footer span{margin:0 7px}
 </style>
+<link rel="stylesheet" href="../../assets/css/wiki-tools.css">
 </head>
-<body data-gc-root="../../" data-gc-task-icon="assets/icons/qr.svg" data-gc-task-title="QR코드 생성기">
+<body class="wiki-tool tool-qr">
+<nav class="tool-nav" aria-label="사이트 메뉴">
+  <div class="tool-nav-inner">
+    <a class="tool-brand" href="../../"><span>금천</span>금천위키</a>
+    <a href="../">전체 업무도구</a>
+  </div>
+</nav>
+
   <div class="desktop"><main class="window">
-    <div class="titlebar"><span class="name">▣ QR코드 생성기.EXE</span><button class="control" type="button" aria-label="최소화">_</button><button class="control" type="button" aria-label="최대화">□</button><button class="control" type="button" onclick="location.href='../../'" aria-label="임시 사이트로 돌아가기">×</button></div>
-    <div class="menubar"><a href="../../">← 홈</a><span>QR 만들기</span></div>
+
+
   <div class="app">
     <header><h1><span class="logo-badge">Q</span>QR코드 생성기</h1></header>
     <div class="url-bar"><label for="urlText">URL</label><input id="urlText" type="url" value="https://www.geumcheon.go.kr/portal/index.do"></div>
     <div class="workbench">
       <section class="panel preview-panel">
-        <div class="panel-title">▣ 미리보기</div>
+        <div class="panel-title">미리보기</div>
         <div id="resultBox" class="result-box"><div class="result-empty">URL을 입력하면 QR코드가 자동으로 생성됩니다.</div></div>
         <div class="actions"><button class="btn-ghost" id="resetBtn">초기화</button><button class="btn-ghost" id="copyBtn">클립보드 복사</button><button class="btn-ghost" id="downloadPngBtn">PNG 다운로드</button><button class="btn-ghost" id="downloadBtn">JPG 다운로드</button></div>
       </section>
       <section class="panel settings-panel">
-        <div class="panel-title">▣ 설정</div>
+        <div class="panel-title">설정</div>
         <div class="settings-tabs" role="tablist"><button class="setting-tab active" data-pane="qrPane">QR · 로고</button><button class="setting-tab" data-pane="framePane">프레임</button></div>
         <div class="setting-pane" id="qrPane"><div class="field-grid">
           <div class="field"><label for="qrSize">QR코드 크기(px)</label><input id="qrSize" type="number" min="160" step="10" value="250"></div>
@@ -2680,7 +2688,6 @@ var qrcode = function() {
     resetBtn.addEventListener('click', resetAll);
     renderPreview();
   </script>
-  <script src="../../assets/js/desktop.js"></script>
 <footer class="gc-policy-footer" aria-label="사이트 정책 및 문의"><a href="../../privacy/">개인정보처리방침</a><span aria-hidden="true">·</span><a href="../../contact/">문의</a></footer>
 </body>
 </html>
