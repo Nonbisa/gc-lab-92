@@ -1,25 +1,7 @@
 ---
+import { navigation } from '../data/navigation';
 import { sitePath } from '../lib/paths';
 import '../styles/astro.css';
-
-const nav = [
-  {
-    "label": "홈",
-    "path": ""
-  },
-  {
-    "label": "도구 모음",
-    "path": "tools/"
-  },
-  {
-    "label": "방명록",
-    "path": "guestbook/"
-  },
-  {
-    "label": "소개",
-    "path": "about/"
-  }
-];
 
 const currentPath = Astro.url.pathname.replace(/\/+$/, '');
 function menuState(path: string) {
@@ -141,7 +123,7 @@ const isPrimarySite = Astro.site?.hostname === 'www.nonbisa.com';
           </div>
         </div>
         <nav class="menubar" aria-label="주 메뉴">
-          {nav.map((item) => <a href={sitePath(item.path)} aria-current={menuState(item.path)}>{item.label}</a>)}
+          {navigation.map((item) => <a href={sitePath(item.path)} aria-current={menuState(item.path)}>{item.label}</a>)}
         </nav>
         <div class="window-body">
           <slot />

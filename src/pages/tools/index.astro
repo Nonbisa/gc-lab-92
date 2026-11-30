@@ -1,40 +1,25 @@
 ---
-import DesktopPage from '../../layouts/DesktopPage.astro';
-import Hero from '../../components/Hero.astro';
 import ToolCard from '../../components/ToolCard.astro';
+import SitePage from '../../layouts/SitePage.astro';
 import { tools } from '../../data/tools';
-import { sitePath } from '../../lib/paths';
 
-const shortcuts = [
-  { label: 'HOME', image: 'assets/icons/computer.svg', path: '' },
-  { label: '방명록', image: 'assets/icons/guestbook.svg', path: 'guestbook/' },
-  { label: 'TRASH', image: 'assets/icons/trash.svg', message: '삭제된 아이디어도 언젠가 부활할 수 있습니다.' },
+const groups = [
+  { title: '업무 점검·계산', id: 'work', items: tools.filter((tool) => tool.category === 'work') },
+  { title: '생활 도구', id: 'utility', items: tools.filter((tool) => tool.category === 'utility') },
 ];
 ---
 
-<DesktopPage
-  pageTitle="MY TOOLS | 임시 사이트"
-  description="임시 사이트의 업무·일상 도구 모음"
-  windowTitle="MY_TOOLS.EXE"
-  windowIcon="assets/icons/folder.svg"
-  taskTitle="MY_TOOLS.EXE"
-  taskIcon="assets/icons/folder.svg"
-  shortcuts={shortcuts}
->
-  <Hero
-    eyebrow="★ SMALL TOOLS / BIG BREAKS ★"
-    title="MY TOOLS"
-    lines={['반복되는 업무를', '조금 덜어주는 도구 모음']}
-  />
-  <div class="section-head"><h2>▣ INSTALLED TOOLS</h2><p><span class="blink">●</span> SYSTEM ONLINE</p></div>
-  <section class="tool-grid">
-    {tools.map((tool) => <ToolCard tool={tool} href={tool.href ? sitePath(tool.href) : undefined} />)}
-  </section>
-  <nav class="pager" id="pager" aria-label="도구 목록 페이지" hidden>
-    <button id="prevPage" type="button" aria-label="이전 도구 4개">&lt;</button>
-    <strong class="page-label" id="pageLabel">1 / 1</strong>
-    <button id="nextPage" type="button" aria-label="다음 도구 4개">&gt;</button>
-  </nav>
-  <p class="disclaimer">※ 개인적으로 만든 홈페이지이며, 공식 업무시스템이 아닙니다.</p>
-  <div class="terminal"><b>C:\임시_사이트\TOOLS&gt;</b> 필요한 프로그램을 선택하세요. <span class="cursor"></span></div>
-</DesktopPage>
+<SitePage page="tools/" title="도구 모음 | NONBISA" description="업무 점검·계산과 생활 도구를 한 곳에서 찾아보세요.">
+  <header class="directory-intro">
+    <h1>도구 모음</h1>
+    <p>필요한 도구를 선택하면 브라우저에서 바로 열립니다.</p>
+  </header>
+  {groups.map(({ title, id, items }) => (
+    <section class="catalog-section" aria-labelledby={id}>
+      <div class="section-heading"><h2 id={id}>{title}</h2></div>
+      <div class="tile-grid">
+        {items.map((tool) => <ToolCard tool={tool} />)}
+      </div>
+    </section>
+  ))}
+</SitePage>

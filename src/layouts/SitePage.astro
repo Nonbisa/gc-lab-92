@@ -1,0 +1,62 @@
+---
+import { navigation } from '../data/navigation';
+import { sitePath } from '../lib/paths';
+import '../styles/workspace.css';
+
+interface Props {
+  title: string;
+  description: string;
+  page: '' | 'tools/';
+}
+
+const { title, description, page } = Astro.props;
+const canonical = new URL(Astro.url.pathname, Astro.site);
+const showAds = Astro.site?.hostname === 'www.nonbisa.com';
+---
+
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#15372e" />
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    <meta property="og:locale" content="ko_KR" />
+    <meta property="og:type" content="website" />
+    <meta property="og:site_name" content="nonbisa.com" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta name="twitter:card" content="summary" />
+    <title>{title}</title>
+    {showAds && <script is:inline async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3535288587120077" crossorigin="anonymous"></script>}
+  </head>
+  <body class="workspace">
+    <header class="site-header">
+      <div class="site-width topbar">
+        <a href={sitePath()} class="brand">
+          <span class="brand-mark" aria-hidden="true">N</span>
+          <span>NONBISA</span>
+        </a>
+        <nav class="site-nav" aria-label="주 메뉴">
+          {navigation.map(({ label, path }) => (
+            <a href={sitePath(path)} aria-current={page === path ? 'page' : undefined}>{label}</a>
+          ))}
+        </nav>
+      </div>
+    </header>
+    <main class="site-width site-main">
+      <slot />
+    </main>
+    <footer class="site-width site-footer">
+      <p>NONBISA · 개인 작업실</p>
+      <nav aria-label="사이트 정보">
+        <a href={sitePath('changelog/')}>변경 기록</a>
+        <a href={sitePath('privacy/')}>개인정보처리방침</a>
+        <a href={sitePath('contact/')}>문의</a>
+      </nav>
+    </footer>
+    <script is:inline src={sitePath('assets/js/analytics.js')}></script>
+  </body>
+</html>

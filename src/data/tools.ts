@@ -1,70 +1,54 @@
-export type ToolStatus = 'live' | 'wait';
-
 export interface ToolItem {
   title: string;
   description: string;
   icon: string;
+  category: 'work' | 'utility';
   href?: string;
-  status: string;
-  statusType: ToolStatus;
-  message?: string;
+  status?: string;
 }
 
 export const tools: ToolItem[] = [
   {
-    title: '초과근무 검증',
-    description: '지급자료 비교 · 오류 확인 · 결과 다운로드',
-    icon: '⏱️',
-    status: '준비 중',
-    statusType: 'wait',
-    message: '초과근무 검증기는 연결 준비 중입니다.',
-  },
-  {
     title: '출장여비 검증',
-    description: '중복 지급 · 시간 오류 · 여비 산정 점검',
-    icon: '🚕',
+    description: '중복 지급, 시간 오류, 여비 산정을 점검합니다.',
+    icon: 'travel.svg',
+    category: 'work',
     href: 'tools/travel/',
-    status: '사용 가능',
-    statusType: 'live',
   },
   {
     title: '연가보상비 계산기',
-    description: '직급·호봉으로 예상 지급액 계산',
-    icon: '💰',
+    description: '직급과 호봉으로 예상 지급액을 계산합니다.',
+    icon: 'leave.svg',
+    category: 'work',
     href: 'tools/leave/',
-    status: '사용 가능',
-    statusType: 'live',
-  },
-  {
-    title: 'QR코드 생성기',
-    description: 'url 주소를 QR 이미지로 생성, 복사·다운로드',
-    icon: '▦',
-    href: 'tools/qr/',
-    status: '사용 가능',
-    statusType: 'live',
-  },
-  {
-    title: '중간지문 점검',
-    description: '주말 출퇴근시간과 지문인식 내역 비교',
-    icon: '☝️',
-    href: 'tools/fingerprint/',
-    status: '실험 중',
-    statusType: 'live',
-  },
-  {
-    title: '방명록',
-    description: '닉네임으로 짧은 글과 비밀글 남기기',
-    icon: '✎',
-    href: 'guestbook/',
-    status: '사용 가능',
-    statusType: 'live',
   },
   {
     title: '복무점검',
-    description: '연가·휴가 집계 · 육아시간 중복 점검',
-    icon: '📅',
+    description: '연가·휴가를 집계하고 육아시간 중복을 확인합니다.',
+    icon: 'bokmoo.svg',
+    category: 'work',
     href: 'tools/bokmoo/',
-    status: '사용 가능',
-    statusType: 'live',
+  },
+  {
+    title: '중간지문 점검',
+    description: '주말 출퇴근 시간과 지문인식 내역을 비교합니다.',
+    icon: 'fingerprint.svg',
+    category: 'work',
+    href: 'tools/fingerprint/',
+    status: '실험 중',
+  },
+  {
+    title: 'QR코드 생성기',
+    description: 'URL을 QR 이미지로 만들고 복사하거나 저장합니다.',
+    icon: 'qr.svg',
+    category: 'utility',
+    href: 'tools/qr/',
+  },
+  {
+    title: '초과근무 검증',
+    description: '지급자료를 비교하고 오류를 확인하는 도구입니다.',
+    icon: 'clock.svg',
+    category: 'work',
+    status: '준비 중',
   },
 ];

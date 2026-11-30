@@ -1,40 +1,44 @@
 ---
-import DesktopPage from '../layouts/DesktopPage.astro';
+import ToolCard from '../components/ToolCard.astro';
+import SitePage from '../layouts/SitePage.astro';
 import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
 
-const featuredPaths = ['tools/travel/', 'tools/leave/', 'tools/bokmoo/'];
-const featured = tools.filter((tool) => tool.href && featuredPaths.includes(tool.href));
+const quickPaths = ['tools/travel/', 'tools/leave/', 'tools/bokmoo/'];
+const readyTools = tools.filter((tool) => tool.href);
+const quickTools = readyTools.filter((tool) => quickPaths.includes(tool.href ?? ''));
+const otherTools = readyTools.filter((tool) => !quickTools.includes(tool));
 ---
 
-<DesktopPage pageTitle="개인 작업실 | NONBISA" description="업무 도구를 모은 개인 작업실" windowTitle="NONBISA.EXE" taskTitle="개인 작업실" shortcuts={[]}>
-  <header class="intro">
-    <div><p>NONBISA.COM</p><h1>개인 작업실</h1><span>반복되는 업무를 줄이는 도구를 만들고, 그 과정을 기록합니다.</span></div>
-  </header>
-  <section aria-labelledby="tools-title">
-    <div class="heading"><h2 id="tools-title">업무 도구 바로가기</h2><a href={sitePath('tools/')}>전체 도구 보기</a></div>
-    <div class="launchers">
-      {featured.map((tool) => <a href={sitePath(tool.href)}><span aria-hidden="true">{tool.icon}</span><strong>{tool.title}</strong><small>{tool.description}</small></a>)}
+<SitePage page="" title="NONBISA | 업무 도구" description="출장여비 검증, 연가보상비 계산, 복무점검 등 업무에 필요한 도구를 모았습니다.">
+  <section class="home-hero" aria-labelledby="home-title">
+    <div class="hero-intro">
+      <p class="hero-label">개인 작업실</p>
+      <h1 id="home-title">업무에 필요한 도구</h1>
+      <p class="hero-summary">출장여비를 검증하고, 연가보상비를 계산하고, 복무 내역을 점검하세요.</p>
+      <a class="cta" href={sitePath('tools/')}>전체 도구 보기</a>
+    </div>
+
+    <section class="quick-panel" aria-labelledby="quick-title">
+      <h2 id="quick-title">바로 실행</h2>
+      <ul>
+        {quickTools.map((tool) => (
+          <li>
+            <a href={sitePath(tool.href)}>
+              <span class="quick-icon"><img src={sitePath(`assets/icons/${tool.icon}`)} width="25" height="25" alt="" /></span>
+              <strong>{tool.title}</strong>
+              <span class="quick-action" aria-hidden="true">열기</span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </section>
+  </section>
+
+  <section class="catalog-section" aria-labelledby="available-title">
+    <div class="section-heading"><h2 id="available-title">다른 도구</h2></div>
+    <div class="tile-grid">
+      {otherTools.map((tool) => <ToolCard tool={tool} />)}
     </div>
   </section>
-  <section class="journal" aria-labelledby="journal-title">
-    <h2 id="journal-title">작업실 소식</h2>
-    <div><a href={sitePath('changelog/')}>도구 변경 기록</a><a href={sitePath('guestbook/')}>방명록에 글 남기기</a></div>
-  </section>
-</DesktopPage>
-
-<style>
-  .intro { padding: clamp(1.25rem, 4vw, 3rem); background: #174a42; color: white; }
-  .intro p { margin: 0; letter-spacing: .12em; font-size: .875rem; }
-  .intro h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3.5rem); }
-  .heading, .journal div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; }
-  .heading { justify-content: space-between; margin: 1.5rem 0 .75rem; }
-  h2 { font-size: 1.25rem; margin: 0; }
-  .launchers { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 12rem), 1fr)); gap: .75rem; }
-  .launchers a { display: grid; align-content: start; gap: .5rem; padding: 1.2rem; background: #f8f7f1; border: 2px outset #c7c4b8; color: #173630; text-decoration: none; }
-  .launchers a:hover strong, .launchers a:focus-visible strong { text-decoration: underline; }
-  .launchers span { font-size: 1.5rem; }
-  .launchers small { font-size: .9375rem; line-height: 1.5; }
-  .journal { margin: 1.5rem 0; padding-top: 1rem; border-top: 1px solid #817e74; }
-  .journal div { margin-top: .75rem; }
-</style>
+</SitePage>
