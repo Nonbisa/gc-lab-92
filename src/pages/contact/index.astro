@@ -2,11 +2,6 @@
 import DesktopPage from '../../layouts/DesktopPage.astro';
 import Hero from '../../components/Hero.astro';
 
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'About', path: 'about/' },
-  { label: 'Privacy', path: 'privacy/' },
-];
 ---
 
 <DesktopPage
@@ -14,7 +9,6 @@ const nav = [
   description="nonbisa.com 사이트 및 도구 관련 문의 안내"
   windowTitle="CONTACT.TXT"
   taskTitle="CONTACT.TXT"
-  nav={nav}
 >
   <Hero
     eyebrow="★ QUESTIONS & FEEDBACK ★"

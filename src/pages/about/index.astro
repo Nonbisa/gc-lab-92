@@ -2,12 +2,6 @@
 import DesktopPage from '../../layouts/DesktopPage.astro';
 import Hero from '../../components/Hero.astro';
 
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Notes', path: 'notes/' },
-  { label: 'Guestbook', path: 'guestbook/' },
-];
 ---
 
 <DesktopPage
@@ -15,7 +9,6 @@ const nav = [
   description="임시 사이트 개인 작업실 소개"
   windowTitle="ABOUT_ME.TXT"
   taskTitle="ABOUT_ME.TXT"
-  nav={nav}
 >
   <Hero
     eyebrow="★ README FIRST ★"

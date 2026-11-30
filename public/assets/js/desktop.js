@@ -26,9 +26,6 @@
     <a class="gc-shell-shortcut" href="${root}about/">
       <span class="gc-shell-shortcut-icon"><img src="${root}assets/icons/computer.svg" alt=""></span><span>ABOUT_ME</span>
     </a>
-    <a class="gc-shell-shortcut" href="${root}notes/">
-      <span class="gc-shell-shortcut-icon"><img src="${root}assets/icons/notebook.svg" alt=""></span><span>NOTES</span>
-    </a>
     <a class="gc-shell-shortcut" href="${root}guestbook/">
       <span class="gc-shell-shortcut-icon"><img src="${root}assets/icons/guestbook.svg" alt=""></span><span>방명록</span>
     </a>

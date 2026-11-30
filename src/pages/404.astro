@@ -2,11 +2,6 @@
 import DesktopPage from '../layouts/DesktopPage.astro';
 import Hero from '../components/Hero.astro';
 
-const nav = [
-  { label: '← Home', path: '' },
-  { label: 'Tools', path: 'tools/' },
-  { label: 'Notes', path: 'notes/' },
-];
 ---
 
 <DesktopPage
@@ -14,7 +9,6 @@ const nav = [
   description="요청한 페이지를 찾을 수 없습니다. 새 개인 홈페이지의 메인 화면으로 이동해 주세요."
   windowTitle="NOT_FOUND.EXE"
   taskTitle="NOT_FOUND.EXE"
-  nav={nav}
 >
   <Fragment slot="head"><meta name="robots" content="noindex" /></Fragment>
   <Hero
@@ -24,7 +18,7 @@ const nav = [
   />
   <section class="page-panel note-empty">
     <strong>요청한 파일을 찾지 못했습니다.</strong>
-    <p>상단의 Home 또는 Tools 메뉴를 이용해 새 개인 홈페이지를 둘러보세요.</p>
+    <p>상단의 홈 또는 도구 모음 메뉴를 이용해 새 개인 홈페이지를 둘러보세요.</p>
   </section>
   <div class="terminal"><b>C:\임시_사이트\404&gt;</b> 새로운 주소를 찾는 중... <span class="cursor"></span></div>
 </DesktopPage>

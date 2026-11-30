@@ -6,6 +6,6 @@ export function sitePath(path = '') {
   const relative = path.replace(/^\/+/, '');
   // Public HTML apps need an explicit file in Astro's development server.
   // Their existing directory URLs remain valid on GitHub Pages.
-  const publicApp = /^(?:guestbook|tools\/(?:travel|leave|qr))\/$/.test(relative);
+  const publicApp = /^(?:guestbook|tools\/(?:travel|leave|qr|bokmoo))\/$/.test(relative);
   return `${base}${relative}${publicApp ? 'index.html' : ''}`;
 }
