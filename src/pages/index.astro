@@ -10,7 +10,6 @@ const featured = tools.filter((tool) => tool.href && featuredPaths.includes(tool
 <DesktopPage pageTitle="개인 작업실 | NONBISA" description="업무 도구와 작업 노트를 모은 개인 작업실" windowTitle="NONBISA.EXE" taskTitle="개인 작업실" shortcuts={[]}>
   <header class="intro">
     <div><p>NONBISA.COM</p><h1>개인 작업실</h1><span>반복되는 업무를 줄이는 도구를 만들고, 그 과정을 기록합니다.</span></div>
-    <img src={sitePath('assets/images/geumcheon-hankki-logo.png')} alt="" width="92" height="92" />
   </header>
   <section aria-labelledby="tools-title">
     <div class="heading"><h2 id="tools-title">업무 도구 바로가기</h2><a href={sitePath('tools/')}>전체 도구 보기</a></div>
@@ -25,10 +24,9 @@ const featured = tools.filter((tool) => tool.href && featuredPaths.includes(tool
 </DesktopPage>
 
 <style>
-  .intro { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding: clamp(1.25rem, 4vw, 3rem); background: #174a42; color: white; }
+  .intro { padding: clamp(1.25rem, 4vw, 3rem); background: #174a42; color: white; }
   .intro p { margin: 0; letter-spacing: .12em; font-size: .875rem; }
   .intro h1 { margin: .5rem 0; font-size: clamp(2rem, 5vw, 3.5rem); }
-  .intro img { object-fit: contain; width: clamp(3rem, 14vw, 6rem); height: auto; }
   .heading, .journal div { display: flex; align-items: baseline; flex-wrap: wrap; gap: .75rem 1.5rem; }
   .heading { justify-content: space-between; margin: 1.5rem 0 .75rem; }
   h2 { font-size: 1.25rem; margin: 0; }
