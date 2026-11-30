@@ -1,3 +1,5 @@
+import { guides } from '../data/guides';
+
 const staticPaths = [
   '',
   'about/',
@@ -5,6 +7,8 @@ const staticPaths = [
   'changelog/',
   'guestbook/',
   'privacy/',
+  'guides/',
+  ...guides.map(guide => 'guides/' + guide.slug + '/'),
   'tools/',
   'tools/travel/',
   'tools/leave/',

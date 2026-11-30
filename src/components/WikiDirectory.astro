@@ -1,19 +1,38 @@
 ---
 import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
-const toolItems = tools;
+import { guides } from '../data/guides';
+
+interface Props { scope?: 'all' | 'tools' | 'guides'; }
+const { scope = 'all' } = Astro.props;
+const toolItems = scope === 'guides' ? [] : tools;
+const guideItems = scope === 'tools' ? [] : guides;
+const title = scope === 'all' ? '업무자료와 도구 검색' : scope === 'tools' ? '필요한 도구를 찾아보세요' : '자료 찾아보기';
 const categories: Record<string, string> = { '출장여비 검증': '계약·회계', '초과근무 검증': '인사·복무', '연가보상비 계산기': '인사·복무', '복무점검': '인사·복무', 'QR코드 생성기': '공통 도구' };
-const filters = ['전체', '계약·회계', '인사·복무', '공통 도구'];
+const filters = [
+  '전체',
+  ...new Set([...toolItems.map(tool => categories[tool.title]), ...guideItems.map(guide => guide.category)]),
+];
 ---
 <section class="directory" data-directory>
-<header class="section-heading"><div><span class="eyebrow">WORK TOOLS</span><h2>필요한 도구를 찾아보세요</h2></div><p data-result-count aria-live="polite">전체 {toolItems.length}개</p></header>
-<form class="directory-search" role="search"><label for="directory-query">도구 검색</label><div><input id="directory-query" type="search" name="q" placeholder="출장, 연가, QR… 필요한 키워드를 입력하세요" /><button class="primary" type="submit">검색</button></div></form>
+<header class="section-heading"><div><h2>{title}</h2></div><p data-result-count aria-live="polite">전체 {toolItems.length + guideItems.length}개</p></header>
+<form class="directory-search" role="search"><label for="directory-query">검색어</label><div><input id="directory-query" type="search" name="q" placeholder="업무명이나 키워드를 입력하세요" /><button class="primary" type="submit">검색</button></div></form>
 <div class="filter-list" aria-label="업무 분류">{filters.map((category, i) => <button type="button" data-category={category} class:list={['filter', { selected: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'}>{category}</button>)}</div>
 <div class="directory-grid">
 {toolItems.map(tool => <article class:list={['directory-card', { pending: !tool.href }]} data-entry data-category={categories[tool.title]} data-search={tool.title + ' ' + tool.description + ' ' + categories[tool.title] + (tool.title === '출장여비 검증' ? ' 출장비 정산' : '') + (tool.title === '연가보상비 계산기' ? ' 휴가 연가보상' : '')}>
 <div class="card-top"><span class="tool-symbol" aria-hidden="true"><img src={sitePath("assets/icons/" + tool.icon)} alt="" width="24" height="24" /></span><span class:list={['tool-status', { ready: !!tool.href }]}>{tool.status ?? '사용 가능'}</span></div>
 <span class="card-category">{categories[tool.title]}</span><h3>{tool.href ? <a href={sitePath(tool.href)}>{tool.title}</a> : tool.title}</h3><p>{tool.description}</p>
 <div class="card-bottom"><span>{tool.href ? '브라우저에서 바로 사용' : '연결 준비 중'}</span><span aria-hidden="true">{tool.href ? '+' : '—'}</span></div></article>)}
+{guideItems.map(guide => (
+  <article class="directory-card" data-entry data-category={guide.category}
+    data-search={[guide.title, guide.description, guide.kind, guide.category, ...guide.tags, ...guide.sources.map(source => source.label)].join(' ')}>
+    <div class="card-top"><span class="tool-symbol" aria-hidden="true">▤</span><span class="tool-status">{guide.kind}</span></div>
+    <span class="card-category">{guide.category}</span>
+    <h3><a href={sitePath('guides/' + guide.slug + '/')}>{guide.title}</a></h3>
+    <p>{guide.description}</p>
+    <div class="card-bottom"><span>확인 항목과 공식 원문</span><span aria-hidden="true">+</span></div>
+  </article>
+))}
 </div>
 <div class="search-empty" hidden><b>검색 결과가 없습니다.</b><p>다른 키워드를 입력하거나 분류를 바꿔보세요.</p><button class="primary" type="button" data-reset>전체 보기</button></div>
 </section>
