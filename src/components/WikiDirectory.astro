@@ -2,9 +2,11 @@
 import { tools } from '../data/tools';
 import { sitePath } from '../lib/paths';
 import { guides } from '../data/guides';
+import { changelog } from '../data/changelog';
 
 interface Props { scope?: 'all' | 'tools' | 'guides'; }
 const { scope = 'all' } = Astro.props;
+const isHome = scope === 'all';
 const categories: Record<string, string> = {
   '출장여비 검증': '계약·회계',
   '연가보상비 계산기': '인사·복무',
@@ -22,6 +24,7 @@ const toolItems = scope === 'guides' ? [] : tools.flatMap(tool => {
     title: tool.title,
     description: tool.description,
     path: tool.href,
+    icon: tool.icon,
     category,
     kind: '도구',
     search: [tool.title, tool.description, category, '도구', keywords[tool.title]].join(' '),
@@ -40,30 +43,69 @@ const categoriesInScope = new Set(entries.map(entry => entry.category));
 const filters = ['전체', '계약·회계', '인사·복무', '문서·정보공개', '공통 도구']
   .filter(category => category === '전체' || categoriesInScope.has(category));
 ---
-<section class="directory" data-directory aria-label="업무자료와 도구 목록">
-  {scope === 'all' && (
-    <header class="catalog-intro">
-      <h1>행정 실무자료와 도구</h1>
-      <p>출장 정산, 복무, 계약, 정보공개 자료와 도구를 한 번에 찾으세요.</p>
-    </header>
+<section class="directory" data-directory aria-label="업무자료와 도구">
+  {isHome ? (
+    <>
+      <div class="keyword-chips home-keywords"><span>빠른 검색</span>
+        {['출장비', '연가', '지출결의', '정보공개', '서식'].map(keyword => <button type="button" data-keyword={keyword}>{keyword}</button>)}
+      </div>
+      <div class="wiki-home-feed" data-home-feed>
+        <header class="portal-intro">
+          <div>
+            <h1>금천위키 업무마당</h1>
+            <p>업무 가이드와 공식 서식을 찾아보고, 계산·점검 도구를 바로 실행하세요.</p>
+            <a class="portal-feedback" href={sitePath('guestbook/')}>업무 의견 남기기</a>
+          </div>
+          <dl class="portal-totals">
+            <div><dt>업무자료</dt><dd>{guideItems.length}</dd></div>
+            <div><dt>업무도구</dt><dd>{toolItems.length}</dd></div>
+          </dl>
+        </header>
+        <section aria-labelledby="portal-tools">
+          <header class="portal-heading"><h2 id="portal-tools">업무도구 바로 실행</h2><a href={sitePath('tools/')}>모든 도구</a></header>
+          <ul class="portal-tools">
+            {toolItems.map(tool => (
+              <li><a href={sitePath(tool.path)}>
+                <span class="portal-tool-icon"><img src={sitePath('assets/icons/' + tool.icon)} alt="" width="30" height="30" /></span>
+                <strong>{tool.title}</strong>
+                <span>{tool.description}</span>
+              </a></li>
+            ))}
+          </ul>
+        </section>
+        <div class="portal-columns">
+          <section aria-labelledby="portal-guides">
+            <header class="portal-heading"><h2 id="portal-guides">업무자료</h2><a href={sitePath('guides/')}>모든 자료</a></header>
+            <ul class="portal-rows">
+              {guideItems.map(guide => <li><a href={sitePath(guide.path)}><span>{guide.title}</span><small>{guide.kind}</small></a></li>)}
+            </ul>
+          </section>
+          <section aria-labelledby="portal-changes">
+            <header class="portal-heading"><h2 id="portal-changes">금천위키 소식</h2><a href={sitePath('changelog/')}>변경 기록</a></header>
+            <ul class="portal-rows">
+              {changelog.slice(0, 4).map(entry => <li><a href={sitePath('changelog/')}><span>{entry.title}</span><time datetime={entry.date}>{entry.date}</time></a></li>)}
+              <li><a href={sitePath('guestbook/')}><span>방명록에 의견 남기기</span></a></li>
+            </ul>
+          </section>
+        </div>
+      </div>
+    </>
+  ) : (
+    <form class="directory-search" role="search" aria-label="목록 검색">
+      <div>
+        <input id="directory-query" aria-label="검색어" type="search" name="q" placeholder="업무명이나 키워드를 입력하세요" />
+        <button class="primary" type="submit">검색</button>
+      </div>
+    </form>
   )}
-  <form class="directory-search" role="search" aria-label="목록 검색">
-    <div>
-      <input id="directory-query" aria-label="검색어" type="search" name="q" placeholder="업무명이나 키워드를 입력하세요" />
-      <button class="primary" type="submit">검색</button>
-    </div>
-  </form>
-  {scope === 'all' && (
-    <div class="keyword-chips"><span>빠른 검색</span>
-      {['출장비', '연가', '정보공개', '서식'].map(keyword => <button type="button" data-keyword={keyword}>{keyword}</button>)}
-    </div>
-  )}
+  <div data-catalog-results hidden={isHome} aria-label="검색 결과">
   <div class="catalog-toolbar">
     <div class="filter-list" aria-label="업무 분류">
       {filters.map((category, i) => (
         <button type="button" data-category={category} class:list={['filter', { selected: i === 0 }]} aria-pressed={i === 0 ? 'true' : 'false'}>{category}</button>
       ))}
     </div>
+    {isHome && <button class="filter home-catalog-reset" type="button" data-reset>업무마당</button>}
     <p class="catalog-count" data-result-count aria-live="polite">전체 {entries.length}개</p>
   </div>
   <ul class="catalog-list" role="list">
@@ -84,11 +126,16 @@ const filters = ['전체', '계약·회계', '인사·복무', '문서·정보�
     <p>다른 키워드를 입력하거나 분류를 바꿔보세요.</p>
     <button class="primary" type="button" data-reset>전체 보기</button>
   </div>
+  </div>
 </section>
 <script>
 const directory = document.querySelector<HTMLElement>('[data-directory]');
 if (directory) {
- const input = directory.querySelector<HTMLInputElement>('#directory-query')!;
+ const homeFeed = directory.querySelector<HTMLElement>('[data-home-feed]');
+ const results = directory.querySelector<HTMLElement>('[data-catalog-results]')!;
+ const form = document.querySelector<HTMLFormElement>(homeFeed ? '.wiki-search' : '.directory-search')!;
+ const input = form.querySelector<HTMLInputElement>('input')!;
+ const sideLinks = [...document.querySelectorAll<HTMLAnchorElement>('[data-home-category]')];
  const filters = [...directory.querySelectorAll<HTMLButtonElement>('.filter')];
  const entries = [...directory.querySelectorAll<HTMLElement>('[data-entry]')];
  const params = new URLSearchParams(location.search);
@@ -97,6 +144,17 @@ if (directory) {
  const topInput = document.querySelector<HTMLInputElement>('.wiki-search input');
  function update(syncUrl = false) {
   const terms = input.value.normalize('NFKC').toLocaleLowerCase().trim().split(/\s+/).filter(Boolean);
+  if (homeFeed) {
+   const showResults = terms.length > 0 || category !== '전체';
+   homeFeed.hidden = showResults;
+   results.hidden = !showResults;
+  }
+  sideLinks.forEach(link => {
+   const active = link.dataset.homeCategory === category;
+   link.classList.toggle('active', active);
+   if (active) link.setAttribute('aria-current', 'true');
+   else link.removeAttribute('aria-current');
+  });
   let count = 0;
   for (const entry of entries) {
    const text = (entry.dataset.search ?? '').normalize('NFKC').toLocaleLowerCase();
@@ -114,12 +172,20 @@ if (directory) {
    history.replaceState(null, '', url);
   }
  }
- directory.querySelector('form')!.addEventListener('submit', event => { event.preventDefault(); update(true); });
+ form.addEventListener('submit', event => { event.preventDefault(); update(true); });
+ sideLinks.forEach(link => link.addEventListener('click', event => {
+  if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+  event.preventDefault();
+  input.value = '';
+  category = link.dataset.homeCategory!;
+  update(true);
+  document.querySelector<HTMLButtonElement>('.menu-toggle[aria-expanded=true]')?.click();
+ }));
  input.addEventListener('input', () => update(true));
  filters.forEach(button => button.addEventListener('click', () => { category = button.dataset.category!; update(true); }));
- directory.querySelector('[data-reset]')!.addEventListener('click', () => { input.value = ''; category = '전체'; update(true); input.focus(); });
- document.querySelectorAll<HTMLButtonElement>('[data-keyword]').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.keyword!; category = '전체'; update(true); directory.scrollIntoView({ block: 'start', behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth' }); input.focus({ preventScroll: true }); }));
+ directory.querySelectorAll('[data-reset]').forEach(button => button.addEventListener('click', () => { input.value = ''; category = '전체'; update(true); input.focus(); }));
+ document.querySelectorAll<HTMLButtonElement>('[data-keyword]').forEach(button => button.addEventListener('click', () => { input.value = button.dataset.keyword!; category = '전체'; update(true); input.focus({ preventScroll: true }); }));
  update();
- if (params.has('q') || params.has('category')) directory.scrollIntoView({ block: 'start' });
+ if (!homeFeed && (params.has('q') || params.has('category'))) directory.scrollIntoView({ block: 'start' });
 }
 </script>

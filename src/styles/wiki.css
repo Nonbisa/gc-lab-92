@@ -98,3 +98,120 @@
   .catalog-entry a { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 13px 14px; }
   .catalog-meta { justify-content: flex-start; }
 }
+.wiki-home {
+  --navy: #194764;
+  --soft: #edf2f6;
+}
+.wiki-home .wiki-topbar {
+  height: 66px;
+  grid-template-columns: minmax(150px, 1fr) minmax(220px, 540px) minmax(max-content, 1fr);
+  gap: clamp(12px, 2vw, 30px);
+}
+.wiki-home .wiki-body { min-height: calc(100vh - 66px); }
+.wiki-home .wiki-sidebar {
+  top: 66px;
+  height: calc(100vh - 66px);
+  background: #f7fafc;
+}
+.wiki-home .wiki-main-wrap main { padding-top: 22px; }
+.directory .home-keywords {
+  margin: 0 0 16px;
+  padding: 8px 12px;
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.home-keywords > span { font-weight: 700; }
+.directory .home-keywords button {
+  border-color: transparent;
+  background: #eff5f8;
+  color: var(--navy);
+}
+.directory .home-keywords button:hover { border-color: #a9becd; }
+.wiki-home-feed { display: grid; gap: 22px; }
+.portal-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  border: 1px solid #d6e3ec;
+  border-radius: 14px;
+  padding: clamp(18px, 3vw, 32px);
+  background: linear-gradient(115deg, #e1edf5, #fbfdff 76%);
+}
+.portal-intro h1 {
+  margin: 0;
+  font-size: clamp(1.45rem, 2.5vw, 2rem);
+  letter-spacing: -.045em;
+}
+.portal-intro p { margin: 9px 0 16px; color: #496473; line-height: 1.6; }
+.portal-feedback {
+  display: inline-block;
+  padding: 8px 12px;
+  background: #194764;
+  border-radius: 7px;
+  color: white;
+  font-size: .875rem;
+  font-weight: 700;
+}
+.portal-totals { display: flex; gap: 10px; margin: 0; }
+.portal-totals > div {
+  min-width: 85px;
+  padding: 10px 12px;
+  text-align: center;
+  border-left: 1px solid #ccdce7;
+}
+.portal-totals dt { color: #526d7c; font-size: .875rem; }
+.portal-totals dd { margin: 4px 0 0; font-size: 1.65rem; font-weight: 800; color: var(--navy); }
+.portal-heading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 0 0 9px;
+}
+.portal-heading h2 { margin: 0; font-size: 1.0625rem; }
+.portal-heading a { color: #466879; font-size: .875rem; white-space: nowrap; }
+.portal-heading a:hover { text-decoration: underline; }
+.portal-tools, .portal-rows { list-style: none; margin: 0; padding: 0; }
+.portal-tools { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
+.portal-tools a {
+  display: grid;
+  gap: 6px;
+  min-height: 100%;
+  padding: 12px;
+  background: white;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+}
+.portal-tools a:hover, .portal-rows a:hover { background: #f3f8fa; }
+.portal-tool-icon {
+  display: grid;
+  place-items: center;
+  width: 43px;
+  height: 43px;
+  background: #e7f1f8;
+  border-radius: 10px;
+}
+.portal-tools li:nth-child(even) .portal-tool-icon { background: #e5f1eb; }
+.portal-tools strong { font-size: .9375rem; }
+.portal-tools a > span:last-child { color: #4d6575; font-size: .875rem; line-height: 1.5; }
+.portal-columns { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.portal-rows { border: 1px solid var(--line); border-radius: 10px; background: white; }
+.portal-rows li + li { border-top: 1px solid var(--line); }
+.portal-rows a { display: flex; justify-content: space-between; gap: 10px; padding: 9px 12px; font-size: .9375rem; }
+.portal-rows :is(small,time) { color: #526d7c; font-size: .8125rem; white-space: nowrap; }
+.portal-rows a:focus-visible { outline-offset: -3px; }
+.home-catalog-reset { color: var(--navy); }
+@media (max-width: 1040px) {
+  .wiki-home .wiki-topbar { grid-template-columns: minmax(134px, 1fr) minmax(160px, 1.6fr) auto; }
+  .portal-columns { grid-template-columns: minmax(0, 1fr); }
+  .portal-tools { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 760px) {
+  .wiki-home .wiki-topbar { height: 124px; grid-template-columns: minmax(0, 1fr) auto; gap: 8px; }
+  .wiki-home .wiki-sidebar { top: 124px; height: calc(100dvh - 124px); }
+  .wiki-home .wiki-main-wrap main { padding-top: 16px; }
+  .portal-intro { align-items: flex-start; flex-direction: column; gap: 12px; }
+  .portal-totals > div { text-align: left; }
+}

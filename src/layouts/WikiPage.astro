@@ -25,7 +25,7 @@ const liveTools = tools.filter(tool => tool.href);
 <a class="skip-link" href="#main-content">본문으로 이동</a>
 <header class="wiki-topbar">
 <a class="wiki-brand" href={sitePath()} aria-label="금천위키 홈"><span class="brand-mark">금천</span><span><b>금천위키</b><small>GEUMCHEON WIKI</small></span></a>
-{current !== "" && <form class="wiki-search" action={sitePath()} role="search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="업무자료와 도구를 검색하세요" aria-label="업무자료와 도구 검색" /><button type="submit">검색</button></form>}
+<form class="wiki-search" action={sitePath()} role="search"><span aria-hidden="true">⌕</span><input name="q" type="search" placeholder="업무자료와 도구를 검색하세요" aria-label="업무자료와 도구 검색" /><button type="submit">검색</button></form>
 <nav class="top-links" aria-label="빠른 메뉴"><a href={sitePath('guides/')}>업무자료</a><a href={sitePath('tools/')}>업무도구</a><a href={sitePath('guestbook/')}>방명록</a></nav>
 <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="wiki-sidebar">메뉴</button>
 </header>
@@ -33,6 +33,12 @@ const liveTools = tools.filter(tool => tool.href);
 <aside class="wiki-sidebar" id="wiki-sidebar"><nav aria-label="주 메뉴">
 <p class="nav-label">둘러보기</p>
 {navigation.map(item => <a class:list={['side-link', { active: item.path ? current.startsWith(item.path) : current === '' }]} href={sitePath(item.path)} aria-current={(item.path ? current.startsWith(item.path) : current === '') ? 'page' : undefined}><span class="nav-icon" aria-hidden="true">{item.icon}</span><b>{item.label}</b></a>)}
+{current === '' && <>
+  <p class="nav-label">업무별 자료 찾기</p>
+  {['계약·회계', '인사·복무', '문서·정보공개', '공통 도구'].map(category => (
+    <a class="side-link" data-home-category={category} href={sitePath() + '?category=' + encodeURIComponent(category)}><span class="nav-icon" aria-hidden="true">▤</span>{category}</a>
+  ))}
+</>}
 <p class="nav-label">계산 · 자동화</p>
 {liveTools.map(tool => <a class="side-link" href={sitePath(tool.href!)}><span class="nav-icon" aria-hidden="true"><img src={sitePath("assets/icons/" + tool.icon)} alt="" width="20" height="20" /></span><span>{tool.title}</span></a>)}
 <p class="nav-label">사이트 정보</p>
